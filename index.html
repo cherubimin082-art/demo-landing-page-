@@ -224,6 +224,7 @@ section{padding:52px 0}
 /* ================= v3: language, channels, examples ================= */
 html[lang=hi] .eyebrow,html[lang=hi] .langcard small,html[lang=hi] .tag{letter-spacing:0;text-transform:none}
 html[lang=hi] .eyebrow{font-size:14px}
+html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
 .langbar{position:absolute;top:14px;right:16px;z-index:5;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 6px 18px -10px rgba(15,23,42,.4)}
 .langbar button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:600 13.5px inherit;font-family:inherit;cursor:pointer;color:var(--slate)}
 .langbar button.on{background:var(--ink);color:#fff}
@@ -263,7 +264,7 @@ html[lang=hi] .eyebrow{font-size:14px}
   <div class="wrap">
   <div>
     <p class="eyebrow" id="hi" data-t="welcome">Welcome</p>
-    <h1 data-t="h1">Meet <span class="grad">Riya</span>, your AI staff for the boutique.</h1>
+    <h1 data-t="h1">Meet <span class="grad">Riya</span>, your AI Digital Marketing Expert for your boutique!</h1>
     <p class="lead" data-t="lead">Riya makes your daily product video, answers your customers and asks you on WhatsApp before anything goes out.</p>
     <div class="btns">
       <a class="btn primary" href="#signup" data-tab="signup" data-t="signup_btn">Sign up by yourself</a>
@@ -420,7 +421,7 @@ var $ = function (id) { return document.getElementById(id); };
 /* ---------- text in English and Hindi ---------- */
 var T = {
   welcome: ["Welcome", "स्वागत है"],
-  h1: ["Meet <span class=\"grad\">Riya</span>, your AI staff for the boutique.", "मिलिए <span class=\"grad\">रिया</span> से, आपके बुटीक की AI स्टाफ़।"],
+  h1: ["Meet <span class=\"grad\">Riya</span>, your AI Digital Marketing Expert for your boutique!", "मिलिए <span class=\"grad\">रिया</span> से, आपके बुटीक की AI डिजिटल मार्केटिंग एक्सपर्ट!"],
   lead: ["Riya makes your daily product video, answers your customers and asks you on WhatsApp before anything goes out.", "रिया आपका रोज़ का प्रोडक्ट वीडियो बनाती है, आपके ग्राहकों को जवाब देती है, और कुछ भी पोस्ट होने से पहले WhatsApp पर आपसे पूछती है।"],
   signup_btn: ["Sign up by yourself", "खुद साइन अप करें"],
   help_btn: ["Need help to onboard", "शुरू करने में मदद चाहिए"],
