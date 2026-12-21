@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Meet Riya · Your AI staff</title>
+<meta name="description" content="Riya makes your daily product video, replies to customers and asks you on WhatsApp before anything goes out.">
+<script>document.documentElement.className+=" js"</script>
+<style>
+:root{--navy:#0e1a3d;--ink:#0f172a;--slate:#55607a;--blue:#3e73fe;--blue2:#305ac6;--line:#e3e8f2;--rose:#a3417f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1024px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2{letter-spacing:-.02em;font-weight:800;margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.4vw,2.1rem)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin:0 0 14px}
+.lead{font-size:17px;color:var(--slate);margin:18px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:14px 24px;font:600 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:0}
+.btn:disabled{opacity:.6;cursor:default}
+.hero{background:#fbfcff}
+.hero .wrap{display:grid;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+@media(min-width:800px){.hero .wrap{grid-template-columns:1.2fr 1fr}.hero{padding:24px 0}}
+.photo{width:100%;max-width:300px;margin:0 auto;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:linear-gradient(140deg,#f0789c,var(--rose))}
+.photo img{width:100%;height:100%;object-fit:cover}
+.videobox{margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f4f7fd;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--slate)}
+.videobox iframe,.videobox video{width:100%;height:100%;border:0}
+.ticks{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:14px 32px}
+@media(min-width:700px){.ticks{grid-template-columns:1fr 1fr}}
+.ticks li{display:flex;gap:12px;color:#2b3450;font-size:15.5px}
+.ticks li:before{content:"✓";color:var(--rose);font-weight:700}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 16px;margin:28px -20px 0}
+.card{flex:0 0 180px;scroll-snap-align:start}
+.thumb{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;inset:0;border:0;padding:0;background:rgba(0,0,0,.08);cursor:pointer}
+.thumb button:hover{background:rgba(0,0,0,.25)}
+.play{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:18px;margin:auto}
+.card p{text-align:center;font-weight:600;font-size:13.5px;margin:8px 0 0}
+.note{font-size:13px;color:var(--slate);margin:6px 0 0}
+.dark{background:var(--navy);color:#fff}
+.dark .grid{display:grid;gap:40px;align-items:center}
+@media(min-width:800px){.dark .grid{grid-template-columns:1fr 1fr}}
+.dark p.t{color:rgba(255,255,255,.75);font-size:16px;margin-top:16px}
+.phone{max-width:380px;margin:0 auto;width:100%;background:#0b1430;border:1px solid rgba(255,255,255,.1);border-radius:30px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.4)}
+.phone header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;font-weight:700}
+.phone small{display:block;font-size:11px;color:rgba(255,255,255,.55)}
+.msgs{min-height:250px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:88%;border-radius:16px;padding:10px 14px;font-size:13.5px}
+.b.in{align-self:flex-start;background:rgba(255,255,255,.08)}
+.b.out{align-self:flex-end;background:#1f7a4d;font-weight:500}
+.b.sub{display:block;margin-top:6px;color:rgba(255,255,255,.65)}
+.replies{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.1)}
+.replies button{border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font:600 13px inherit;font-family:inherit;padding:8px 14px;cursor:pointer}
+.replies button:hover{background:rgba(255,255,255,.2)}
+.replies .again{background:none;text-decoration:underline;padding:8px 2px}
+.phone+p{text-align:center;font-size:12px;color:rgba(255,255,255,.6);margin-top:12px}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:20px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{border:1px solid var(--line);border-radius:16px;padding:24px}
+.steps .n{width:36px;height:36px;border-radius:50%;background:var(--blue2);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;margin-top:12px}
+.steps span.d{display:block;font-size:14.5px;color:var(--slate);margin-top:4px}
+.signup{background:#fbfcff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.signup .wrap{max-width:560px}
+form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:16px;margin-top:28px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:15px inherit;font-family:inherit}
+select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:15px inherit;font-family:inherit;background:#fff}
+select:focus,input:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.hp{position:absolute;left:-9999px;width:0;height:0;opacity:0}
+.err{color:#b42318;font-size:14px;margin:0}
+.done{text-align:center;padding:40px 24px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:28px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:16px}
+details p{color:var(--slate);margin:12px 0 0;max-width:640px}
+footer{text-align:center;padding:28px 20px;font-size:12px;color:var(--slate)}
+
+/* ---- simple steps ---- */
+.easy{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:18px}
+@media(min-width:760px){.easy{grid-template-columns:repeat(4,1fr);gap:0}}
+.easy li{position:relative;text-align:center;padding:8px 18px 22px}
+.easy .ic{width:92px;height:92px;border-radius:50%;background:#fdf1f7;border:2px solid #f3cfe3;display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto}
+.easy .num{position:absolute;top:2px;left:calc(50% + 28px);width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.easy b{display:block;font-size:19px;line-height:1.3;margin-top:16px}
+.easy .txt span{display:block;font-size:17px;color:var(--slate);margin-top:6px}
+.easy em{font-style:normal;font-weight:700;color:#15803d}
+@media(min-width:760px){.easy li+li:before{content:"→";position:absolute;left:-12px;top:30px;font-size:30px;color:#b9c4e6;font-weight:700}}
+@media(max-width:759px){.easy li+li:before{content:"↓";display:block;font-size:28px;color:#b9c4e6;margin-bottom:8px;font-weight:700}}
+.easy-note{margin:22px auto 0;max-width:620px;text-align:center;font-size:17px;color:#2b3450;background:#f7f9ff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+
+/* ================= motion + polish ================= */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.hero:before{width:420px;height:420px;right:-90px;top:-120px;background:#ffc7e1;animation:drift 14s ease-in-out infinite}
+.hero:after{width:380px;height:380px;left:-120px;bottom:-140px;background:#cfdcff;animation:drift 18s ease-in-out -6s infinite}
+.hero .wrap{position:relative;z-index:1}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#dfe6f6 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);opacity:.7;pointer-events:none}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.12)}}
+.grad{background:linear-gradient(100deg,#e4508c,#a3417f 30%,#6d5ce8 55%,#3e73fe 75%,#a3417f);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.pic{position:relative;max-width:320px;margin:0 auto;width:100%}
+.pic .photo{box-shadow:0 30px 70px -25px rgba(163,65,127,.55);animation:bob 7s ease-in-out infinite}
+.pic:before{content:"";position:absolute;inset:-14px;border-radius:34px;border:2px dashed #e7b9d3;animation:spin 40s linear infinite;opacity:.0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fchip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:12.5px;font-weight:600;box-shadow:0 18px 40px -18px rgba(15,23,42,.4);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.fchip i{font-style:normal;font-size:16px}
+.fchip.a{left:-14px;top:14%;animation:bob 6s ease-in-out -1s infinite}
+.fchip.b{right:-10px;bottom:22%;animation:bob 8s ease-in-out -3s infinite}
+.fchip.c{left:6%;bottom:-14px;animation:bob 7s ease-in-out -2s infinite}
+@media(max-width:520px){.fchip.a{left:-4px}.fchip.b{right:-4px}.fchip{font-size:11.5px;padding:7px 10px}}
+/* buttons */
+.btn{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(48,90,198,.55)}
+.btn.primary:after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-70%}100%{left:130%}}
+.hero .btn.primary{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(62,115,254,.5)}80%,100%{box-shadow:0 0 0 14px rgba(62,115,254,0)}}
+/* ticker */
+.ticker{background:var(--navy);color:#fff;overflow:hidden;padding:14px 0;position:relative}
+.ticker .track{display:flex;gap:48px;width:max-content;animation:marq 38s linear infinite}
+.ticker span{font-size:14.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;opacity:.9}
+.ticker span:before{content:"✦";color:#f0789c;margin-right:14px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.ticker:hover .track{animation-play-state:paused}
+/* headings */
+h2{position:relative}
+.wrap>h2:not(.center):after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:14px;background:linear-gradient(90deg,var(--rose),var(--blue))}
+.center h2:after,h2.center:after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin:14px auto 0;background:linear-gradient(90deg,var(--rose),var(--blue))}
+/* steps */
+.easy .ic{transition:transform .35s cubic-bezier(.2,.8,.2,1.3),box-shadow .35s}
+.easy li:hover .ic{transform:translateY(-6px) scale(1.06) rotate(-3deg);box-shadow:0 16px 30px -14px rgba(163,65,127,.6)}
+.js .easy.rv .ic{transform:scale(.5);opacity:0}
+.js .easy.rv.in .ic{animation:pop .6s cubic-bezier(.2,.8,.2,1.25) forwards}
+.js .easy.rv.in li:nth-child(1) .ic{animation-delay:.1s}.js .easy.rv.in li:nth-child(2) .ic{animation-delay:.45s}
+.js .easy.rv.in li:nth-child(3) .ic{animation-delay:.8s}.js .easy.rv.in li:nth-child(4) .ic{animation-delay:1.15s}
+@keyframes pop{to{transform:none;opacity:1}}
+/* gallery */
+.card .thumb{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover .thumb{transform:translateY(-8px) scale(1.03);box-shadow:0 26px 40px -22px rgba(163,65,127,.55)}
+/* dark section glow + chat bubbles */
+.dark{position:relative;overflow:hidden}
+.dark:before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(62,115,254,.45),transparent 65%);animation:drift 16s ease-in-out infinite}
+.dark .wrap{position:relative}
+.msgs .b{animation:bub .45s cubic-bezier(.2,.8,.2,1.15) both}
+@keyframes bub{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.phone{transition:transform .4s}
+.phone:hover{transform:rotate(-1deg) translateY(-4px)}
+/* cards + forms */
+.steps li,.opt{transition:transform .3s,box-shadow .3s}
+.steps li:hover{transform:translateY(-5px);box-shadow:0 22px 40px -24px rgba(48,90,198,.5)}
+form{box-shadow:0 30px 60px -36px rgba(48,90,198,.45);transition:box-shadow .3s}
+input,select{transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,115,254,.15);outline:none}
+details{transition:background .2s}details:hover{background:#fbfcff}
+details[open] summary{color:var(--blue2)}
+.done h2{animation:pop .6s cubic-bezier(.2,.8,.2,1.25) both}
+/* sticky mobile bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;gap:10px;transform:translateY(110%);transition:transform .35s ease}
+.sticky.show{transform:none}
+.sticky .btn{flex:1;padding:13px 10px;font-size:14.5px}
+@media(min-width:800px){.sticky{display:none}}
+@media(max-width:799px){footer{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .js .rv,.js .easy.rv .ic{opacity:1!important;transform:none!important}
+  .ticker .track{width:auto;flex-wrap:wrap;justify-content:center}
+}
+
+/* ================= phone polish ================= */
+.strip{scroll-padding-left:20px}
+@media(max-width:759px){
+  .btns{flex-direction:column;align-items:stretch}
+  .btns .btn{width:100%;padding:16px 24px;font-size:16px}
+  .hero .btns{margin-top:26px}
+  .center .btns{align-items:stretch;max-width:340px;margin-left:auto;margin-right:auto}
+  input,select{font-size:16px;padding:14px 16px}
+  form{padding:22px 18px}
+  section{padding:48px 0}
+  .easy{gap:0;margin-top:26px}
+  .easy li{display:flex;align-items:center;gap:16px;text-align:left;padding:14px 4px;border-bottom:1px solid var(--line)}
+  .easy li:last-child{border-bottom:0}
+  .easy li+li:before{display:none}
+  .easy .ic{flex:0 0 68px;width:68px;height:68px;font-size:32px;margin:0}
+  .easy .num{top:6px;left:52px;width:24px;height:24px;font-size:12px}
+  .easy b{margin-top:0;font-size:17.5px}
+  .easy .txt span{font-size:15.5px;margin-top:3px}
+  .easy .txt{flex:1 1 auto;min-width:0}
+  .easy-note{font-size:16px}
+  .fchip.c{display:none}
+  summary{padding:2px 0;font-size:16.5px}
+  .dark .grid{gap:28px}
+}
+
+/* ---- shorter page ---- */
+.tabs{display:flex;gap:6px;background:#eaefff;border-radius:14px;padding:5px;margin:22px auto 0;max-width:560px}
+.tabs button{flex:1;border:0;border-radius:10px;padding:12px 8px;font:600 15px inherit;font-family:inherit;background:transparent;cursor:pointer;color:var(--slate);transition:background .2s,color .2s}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.12)}
+.signup form{margin-top:16px}
+section{padding:52px 0}
+.videobox{max-width:760px;margin-left:auto;margin-right:auto}
+@media(max-width:759px){
+  section{padding:36px 0}
+  .hero .wrap{padding-top:34px;padding-bottom:30px;gap:24px}
+  .pic{max-width:230px}
+  .fchip{display:none}
+  .lead{font-size:16px;margin-top:12px}
+  .hero .btns{margin-top:20px}
+  .strip{margin-top:18px}
+}
+.center{text-align:center}.center .btns{justify-content:center}
+[hidden]{display:none!important}
+
+/* ================= v3: language, channels, examples ================= */
+html[lang=hi] .eyebrow,html[lang=hi] .langcard small,html[lang=hi] .tag{letter-spacing:0;text-transform:none}
+html[lang=hi] .eyebrow{font-size:14px}
+.langbar{position:absolute;top:14px;right:16px;z-index:5;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 6px 18px -10px rgba(15,23,42,.4)}
+.langbar button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:600 13.5px inherit;font-family:inherit;cursor:pointer;color:var(--slate)}
+.langbar button.on{background:var(--ink);color:#fff}
+.hero .wrap{padding-top:64px}
+.chgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+@media(min-width:760px){.chgrid{grid-template-columns:repeat(3,1fr);gap:16px}}
+.ch{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;transition:transform .3s,box-shadow .3s}
+.ch:hover{transform:translateY(-4px);box-shadow:0 20px 36px -24px rgba(48,90,198,.5)}
+.ch .bd{width:40px;height:40px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-bottom:10px}
+.ch b{display:block;font-size:15.5px}
+.ch p{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--slate)}
+.ch.soonc{background:#fafbff;border-style:dashed}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#fff4d6;color:#a16207;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.tag.ex{background:#eef2ff;color:var(--blue2)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 14.5px inherit;font-family:inherit;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
+.pills button:hover{border-color:#e7b9d3}
+.pills button.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.langcard{margin-top:16px;border:1px solid #f3cfe3;border-radius:18px;padding:22px;background:linear-gradient(135deg,#fff,#fdf1f7)}
+.langcard small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--rose)}
+.langcard .cap{font-size:21px;line-height:1.55;font-weight:600;margin-top:10px}
+.exgrid{display:grid;gap:14px;margin-top:26px}
+@media(min-width:760px){.exgrid{grid-template-columns:repeat(3,1fr)}}
+.ex{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.ex b{display:block;font-size:16px}
+.ex p{margin:8px 0 0;font-size:14.5px;color:var(--slate);line-height:1.5}
+.soongrid{display:grid;gap:14px;margin-top:26px}
+@media(min-width:760px){.soongrid{grid-template-columns:repeat(3,1fr)}}
+.sub{font-size:14px;color:var(--slate);margin:8px 0 0}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<div class="hero"><div class="dots"></div>
+  <div class="langbar" role="group" aria-label="Language"><button type="button" data-l="en" class="on">English</button><button type="button" data-l="hi">हिन्दी</button></div>
+  <div class="wrap">
+  <div>
+    <p class="eyebrow" id="hi" data-t="welcome">Welcome</p>
+    <h1 data-t="h1">Meet <span class="grad">Riya</span>, your AI staff for the boutique.</h1>
+    <p class="lead" data-t="lead">Riya makes your daily product video, answers your customers and asks you on WhatsApp before anything goes out.</p>
+    <div class="btns">
+      <a class="btn primary" href="#signup" data-tab="signup" data-t="signup_btn">Sign up by yourself</a>
+      <a class="btn" id="help" href="#signup" data-tab="help" data-t="help_btn">Need help to onboard</a>
+    </div>
+  </div>
+  <div class="pic">
+    <div class="photo"><img src="assets/riya.jpg" alt="Riya, boutique marketing agent" width="640" height="800"></div>
+    <div class="fchip a"><i>🎬</i> <span data-t="chip1">Today's video is ready</span></div>
+    <div class="fchip b"><i>✅</i> <span data-t="chip2">Posted to Instagram</span></div>
+    <div class="fchip c"><i>💬</i> <span data-t="chip3">“ok” on WhatsApp</span></div>
+  </div>
+</div></div>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section><div class="wrap">
+  <p class="eyebrow" data-t="how_eyebrow">How it works</p>
+  <h2 class="rv" data-t="how_h2">It is very simple</h2>
+  <ol class="easy rv">
+    <li><span class="ic">📸</span><span class="num">1</span><div class="txt"><b data-t="s1">You send photos and prices</b><span data-t="s1d">Just one time.</span></div></li>
+    <li><span class="ic">🎬</span><span class="num">2</span><div class="txt"><b data-t="s2">Riya makes a video</b><span data-t="s2d">A new video every day.</span></div></li>
+    <li><span class="ic">💬</span><span class="num">3</span><div class="txt"><b data-t="s3">She asks you on WhatsApp</b><span data-t="s3d">You reply <em>ok</em>.</span></div></li>
+    <li><span class="ic">📣</span><span class="num">4</span><div class="txt"><b data-t="s4">Your video is posted</b><span data-t="s4d">Instagram, Facebook and Google.</span></div></li>
+  </ol>
+  <p class="easy-note rv" data-t="note">Want a change? Tell Riya in your own words. Say <b>no</b> to stop it. If you do not reply, Riya posts it at 6 PM.</p>
+</div></section>
+
+<!-- ============ CHANNELS ============ -->
+<section style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow" data-t="ch_eyebrow">Where Riya works</p>
+  <h2 class="rv" data-t="ch_h2">Every place your customers are</h2>
+  <div class="chgrid rv">
+    <div class="ch"><div class="bd" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)">IG</div><b>Instagram</b><p data-t="ch_ig">Your daily video reaches Instagram, so shoppers see your new arrivals every day.</p></div>
+    <div class="ch"><div class="bd" style="background:#1877f2">f</div><b>Facebook</b><p data-t="ch_fb">The same video goes to your Facebook page with no extra work.</p></div>
+    <div class="ch"><div class="bd" style="background:#e62117">▶</div><b>YouTube</b><p data-t="ch_yt">Videos go out as YouTube Shorts, so more people can find your shop.</p></div>
+    <div class="ch"><div class="bd" style="background:#34a853">G</div><b>Google</b><p data-t="ch_g">Fresh posts on your Google Business profile, and Riya replies to your Google reviews.</p></div>
+    <div class="ch"><div class="bd" style="background:#25d366">WA</div><b>WhatsApp</b><p data-t="ch_wa">You approve every video here. Riya also answers customers with the matching dress photo.</p></div>
+    <div class="ch"><div class="bd" style="background:#0a66c2">in</div><b>LinkedIn</b><p data-t="ch_li">Share your business story with a professional audience.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ LANGUAGES ============ -->
+<section style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow" data-t="lg_eyebrow">Your language</p>
+  <h2 class="rv" data-t="lg_h2">Riya writes in your customers' language</h2>
+  <p class="lead" style="max-width:640px" data-t="lg_lead">English and 10 Indian languages. Tap one to see a sample caption.</p>
+  <div class="pills" id="pills" role="tablist"></div>
+  <div class="langcard"><small data-t="lg_cap">Sample caption</small><div class="cap" id="cap" lang="en"></div></div>
+  <p class="note" data-t="lg_note">Samples only. Riya writes in the language you choose.</p>
+</div></section>
+
+<!-- ============ VIDEO + STYLES ============ -->
+<section style="padding-top:20px;padding-bottom:0"><div class="wrap">
+  <h2 class="rv" data-t="v_h2">See Riya at work</h2>
+  <div class="videobox rv" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div>
+</div></section>
+<section style="padding-top:36px"><div class="wrap">
+  <h2 class="rv" data-t="st_h2">What Riya makes for you</h2>
+  <p class="lead" style="max-width:640px" data-t="st_lead">A new video every day, in a style that suits your shop. Tap one to watch.</p>
+  <div class="strip rv" id="strip"></div>
+  <p class="note" data-t="st_note">Sample video styles. Riya makes yours from your own dress photos.</p>
+</div></section>
+
+<!-- ============ COMING SOON ============ -->
+<section style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow" data-t="cs_eyebrow">Coming soon</p>
+  <h2 class="rv" data-t="cs_h2">More from Riya is on the way</h2>
+  <div class="soongrid rv">
+    <div class="ch soonc"><div class="bd" style="background:var(--rose)">🎞️</div><b data-t="cs1">Better motion posters</b><p data-t="cs1d">Richer, smoother posters for your festival and offer posts.</p></div>
+    <div class="ch soonc"><div class="bd" style="background:#6d5ce8">✨</div><b data-t="cs2">AI videos</b><p data-t="cs2d">Short AI-made videos, as an add-on for your shop.</p></div>
+    <div class="ch soonc"><div class="bd" style="background:var(--blue2)">📈</div><b data-t="cs3">Paid ads for leads</b><p data-t="cs3d">Ads that bring interested customers to your shop.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ EXAMPLES ============ -->
+<section style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow" data-t="ex_eyebrow">Examples</p>
+  <h2 class="rv" data-t="ex_h2">How a shop can use Riya</h2>
+  <p class="sub"><span class="tag ex" data-t="ex_tag">Example, not a real customer</span></p>
+  <div class="exgrid rv">
+    <div class="ex"><b data-t="ex1">The busy boutique owner</b><p data-t="ex1d">Opens WhatsApp in the morning, sees today's video and replies ok. It is posted before the first customer walks in.</p></div>
+    <div class="ex"><b data-t="ex2">The shop that sells in Tamil</b><p data-t="ex2d">Chooses Tamil when hiring. Captions and replies come in Tamil, and the owner approves in plain words.</p></div>
+    <div class="ex"><b data-t="ex3">The owner who is travelling</b><p data-t="ex3d">Cannot reply for the day. Riya posts at 6 PM as set, and the owner can change that time whenever needed.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ FORMS ============ -->
+<section class="signup" id="signup"><div class="wrap">
+  <h2 class="center" data-t="f_h2">Get started with Riya</h2>
+  <p class="lead center" data-t="f_lead">15-day free trial. Cancel anytime.</p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" id="tabSignup" class="on" aria-selected="true" data-t="tab1">Sign up myself</button>
+    <button type="button" role="tab" id="tabHelp" aria-selected="false" data-t="tab2">I need help</button>
+  </div>
+  <form id="form" class="rv" novalidate>
+    <div><label for="name" data-t="l_name">Your name</label><input id="name" name="name" required maxlength="60" autocomplete="name"></div>
+    <div><label for="shopName" data-t="l_shop">Shop name</label><input id="shopName" name="shopName" required maxlength="80" autocomplete="organization"></div>
+    <div><label for="phone" data-t="l_phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="+91 98765 43210"></div>
+    <div><label for="email" data-t="l_email">Email (optional)</label><input id="email" name="email" type="email" maxlength="100" autocomplete="email"></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="btn primary" type="submit" id="send" data-t="b_start">Start my free trial</button>
+  </form>
+  <div class="done" id="done" hidden role="status">
+    <h2 data-t="d_h">Thank you!</h2>
+    <p class="lead" data-t="d_p">We have your details. We'll message you on WhatsApp to set up Riya.</p>
+  </div>
+  <form id="hform" class="rv" novalidate hidden>
+    <p class="note" style="margin:0" data-t="h_note">Choose a day and time that suits you. Our team will call or message you on WhatsApp.</p>
+    <div><label for="hname" data-t="l_name">Your name</label><input id="hname" name="name" required maxlength="60" autocomplete="name"></div>
+    <div><label for="hphone" data-t="l_phone">WhatsApp number</label><input id="hphone" name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="+91 98765 43210"></div>
+    <div><label for="hdate" data-t="l_date">Day you are free</label><input id="hdate" name="date" type="date" required></div>
+    <div><label for="hslot" data-t="l_slot">Time that suits you</label>
+      <select id="hslot" name="slot" required>
+        <option value="" data-t="o_choose">Choose a time</option>
+        <option value="10 AM to 12 noon" data-t="o1">10 AM to 12 noon</option>
+        <option value="12 noon to 2 PM" data-t="o2">12 noon to 2 PM</option>
+        <option value="2 PM to 4 PM" data-t="o3">2 PM to 4 PM</option>
+        <option value="4 PM to 6 PM" data-t="o4">4 PM to 6 PM</option>
+        <option value="6 PM to 8 PM" data-t="o5">6 PM to 8 PM</option>
+      </select></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="herr" role="alert" hidden></p>
+    <button class="btn primary" type="submit" id="hsend" data-t="b_book">Book my slot</button>
+  </form>
+  <div class="done" id="hdone" hidden role="status">
+    <h2 data-t="hd_h">Booked, thank you!</h2>
+    <p class="lead" id="hdonetxt"></p>
+  </div>
+</div></section>
+
+<!-- ============ FAQ ============ -->
+<section><div class="wrap">
+  <h2 class="rv" data-t="q_h2">Good to know</h2>
+  <div style="margin-top:28px;border-top:1px solid var(--line)">
+    <details><summary data-t="q1">Will anything be posted without my approval?</summary><p data-t="a1">You approve each post on WhatsApp. If you don't answer, Riya publishes at 6 PM. You can change that time or turn it off.</p></details>
+    <details><summary data-t="q2">Which languages does Riya use?</summary><p data-t="a2">English and 10 Indian languages: Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia.</p></details>
+    <details><summary data-t="q3">What does it cost?</summary><p data-t="a3">Riya has a monthly price plus GST and a 15-day free trial. You can cancel anytime.</p></details>
+  </div>
+</div></section>
+
+<footer>© Riya</footer>
+<div class="sticky" id="sticky"><a class="btn primary" href="#signup" data-tab="signup" data-t="signup_btn">Sign up by yourself</a><a class="btn" id="help3" href="#signup" data-tab="help" data-t="help_short">Need help</a></div>
+
+<script>
+/* ============ SETTINGS: edit these three lines ============ */
+var WEBHOOK_URL = "";        // your n8n webhook that receives the sign-up and booking forms (https://...)
+var CALENDAR_URL = "";       // later: your calendar booking link. If set, "Need help to onboard" opens it instead of the form
+var DEMO_VIDEO_URL = "";     // a YouTube link or a .mp4 link for the demo video
+/* ========================================================== */
+
+var $ = function (id) { return document.getElementById(id); };
+
+/* ---------- text in English and Hindi ---------- */
+var T = {
+  welcome: ["Welcome", "स्वागत है"],
+  h1: ["Meet <span class=\"grad\">Riya</span>, your AI staff for the boutique.", "मिलिए <span class=\"grad\">रिया</span> से, आपके बुटीक की AI स्टाफ़।"],
+  lead: ["Riya makes your daily product video, answers your customers and asks you on WhatsApp before anything goes out.", "रिया आपका रोज़ का प्रोडक्ट वीडियो बनाती है, आपके ग्राहकों को जवाब देती है, और कुछ भी पोस्ट होने से पहले WhatsApp पर आपसे पूछती है।"],
+  signup_btn: ["Sign up by yourself", "खुद साइन अप करें"],
+  help_btn: ["Need help to onboard", "शुरू करने में मदद चाहिए"],
+  help_short: ["Need help", "मदद चाहिए"],
+  chip1: ["Today's video is ready", "आज का वीडियो तैयार है"],
+  chip2: ["Posted to Instagram", "Instagram पर पोस्ट हो गया"],
+  chip3: ["“ok” on WhatsApp", "WhatsApp पर “ok”"],
+  how_eyebrow: ["How it works", "यह कैसे काम करता है"],
+  how_h2: ["It is very simple", "यह बहुत आसान है"],
+  s1: ["You send photos and prices", "आप फ़ोटो और कीमतें भेजें"], s1d: ["Just one time.", "बस एक बार।"],
+  s2: ["Riya makes a video", "रिया वीडियो बनाती है"], s2d: ["A new video every day.", "हर दिन नया वीडियो।"],
+  s3: ["She asks you on WhatsApp", "वह WhatsApp पर आपसे पूछती है"], s3d: ["You reply <em>ok</em>.", "आप <em>ok</em> लिखें।"],
+  s4: ["Your video is posted", "आपका वीडियो पोस्ट हो जाता है"], s4d: ["Instagram, Facebook and Google.", "Instagram, Facebook और Google पर।"],
+  note: ["Want a change? Tell Riya in your own words. Say <b>no</b> to stop it. If you do not reply, Riya posts it at 6 PM.", "कुछ बदलवाना है? रिया को अपने शब्दों में बताएं। रोकने के लिए <b>no</b> लिखें। अगर आप जवाब नहीं देते, तो रिया शाम 6 बजे पोस्ट कर देती है।"],
+  ch_eyebrow: ["Where Riya works", "रिया कहाँ काम करती है"],
+  ch_h2: ["Every place your customers are", "हर वह जगह जहाँ आपके ग्राहक हैं"],
+  ch_ig: ["Your daily video reaches Instagram, so shoppers see your new arrivals every day.", "आपका रोज़ का वीडियो Instagram पर पहुँचता है, ताकि खरीदार हर दिन आपके नए कपड़े देखें।"],
+  ch_fb: ["The same video goes to your Facebook page with no extra work.", "वही वीडियो बिना अतिरिक्त मेहनत के आपके Facebook पेज पर जाता है।"],
+  ch_yt: ["Videos go out as YouTube Shorts, so more people can find your shop.", "वीडियो YouTube Shorts के रूप में जाते हैं, ताकि ज़्यादा लोग आपकी दुकान ढूंढ सकें।"],
+  ch_g: ["Fresh posts on your Google Business profile, and Riya replies to your Google reviews.", "आपकी Google Business प्रोफ़ाइल पर नई पोस्ट, और रिया आपके Google रिव्यू का जवाब देती है।"],
+  ch_wa: ["You approve every video here. Riya also answers customers with the matching dress photo.", "हर वीडियो आप यहीं मंज़ूर करते हैं। रिया ग्राहकों को मिलती-जुलती ड्रेस की फ़ोटो के साथ जवाब भी देती है।"],
+  ch_li: ["Share your business story with a professional audience.", "पेशेवर लोगों तक अपने बिज़नेस की कहानी पहुँचाएं।"],
+  soon: ["Coming soon", "जल्द आ रहा है"],
+  lg_eyebrow: ["Your language", "आपकी भाषा"],
+  lg_h2: ["Riya writes in your customers' language", "रिया आपके ग्राहकों की भाषा में लिखती है"],
+  lg_lead: ["English and 10 Indian languages. Tap one to see a sample caption.", "अंग्रेज़ी और 10 भारतीय भाषाएँ। नमूना कैप्शन देखने के लिए किसी एक पर टैप करें।"],
+  lg_cap: ["Sample caption", "नमूना कैप्शन"],
+  lg_note: ["Samples only. Riya writes in the language you choose.", "ये केवल नमूने हैं। रिया आपकी चुनी हुई भाषा में लिखती है।"],
+  v_h2: ["See Riya at work", "रिया को काम करते देखें"],
+  v_soon: ["Demo video coming soon", "डेमो वीडियो जल्द आ रहा है"],
+  st_h2: ["What Riya makes for you", "रिया आपके लिए क्या बनाती है"],
+  st_lead: ["A new video every day, in a style that suits your shop. Tap one to watch.", "हर दिन एक नया वीडियो, आपकी दुकान के अनुरूप स्टाइल में। देखने के लिए किसी पर टैप करें।"],
+  st_note: ["Sample video styles. Riya makes yours from your own dress photos.", "ये नमूना वीडियो स्टाइल हैं। रिया आपके अपने ड्रेस फ़ोटो से आपका वीडियो बनाती है।"],
+  sty_magazine: ["Magazine", "मैगज़ीन"], "sty_photo-cards": ["Photo cards", "फ़ोटो कार्ड"], "sty_3d-gallery": ["3D gallery", "3D गैलरी"],
+  sty_curtain: ["Curtain", "पर्दा"], "sty_split-screen": ["Split screen", "स्प्लिट स्क्रीन"], "sty_film-strip": ["Film strip", "फ़िल्म स्ट्रिप"],
+  "sty_color-frame": ["Colour frame", "रंगीन फ़्रेम"], "sty_3d-stage": ["3D stage", "3D स्टेज"], "sty_full-screen": ["Full screen", "फ़ुल स्क्रीन"],
+  cs_eyebrow: ["Coming soon", "जल्द आ रहा है"],
+  cs_h2: ["More from Riya is on the way", "रिया की और सुविधाएँ आ रही हैं"],
+  cs1: ["Better motion posters", "और बेहतर मोशन पोस्टर"], cs1d: ["Richer, smoother posters for your festival and offer posts.", "आपके त्योहार और ऑफ़र पोस्ट के लिए ज़्यादा आकर्षक और स्मूद पोस्टर।"],
+  cs2: ["AI videos", "AI वीडियो"], cs2d: ["Short AI-made videos, as an add-on for your shop.", "आपकी दुकान के लिए ऐड-ऑन के रूप में छोटे AI वीडियो।"],
+  cs3: ["Paid ads for leads", "लीड के लिए पेड विज्ञापन"], cs3d: ["Ads that bring interested customers to your shop.", "ऐसे विज्ञापन जो इच्छुक ग्राहकों को आपकी दुकान तक लाएँ।"],
+  ex_eyebrow: ["Examples", "उदाहरण"],
+  ex_h2: ["How a shop can use Riya", "एक दुकान रिया का उपयोग कैसे कर सकती है"],
+  ex_tag: ["Example, not a real customer", "उदाहरण, असली ग्राहक नहीं"],
+  ex1: ["The busy boutique owner", "व्यस्त बुटीक मालिक"], ex1d: ["Opens WhatsApp in the morning, sees today's video and replies ok. It is posted before the first customer walks in.", "सुबह WhatsApp खोलती हैं, आज का वीडियो देखती हैं और ok लिख देती हैं। पहला ग्राहक आने से पहले वह पोस्ट हो जाता है।"],
+  ex2: ["The shop that sells in Tamil", "तमिल में बेचने वाली दुकान"], ex2d: ["Chooses Tamil when hiring. Captions and replies come in Tamil, and the owner approves in plain words.", "हायर करते समय तमिल चुनती है। कैप्शन और जवाब तमिल में आते हैं, और मालिक सरल शब्दों में मंज़ूरी देता है।"],
+  ex3: ["The owner who is travelling", "यात्रा पर गया मालिक"], ex3d: ["Cannot reply for the day. Riya posts at 6 PM as set, and the owner can change that time whenever needed.", "दिन भर जवाब नहीं दे पाता। रिया तय समय शाम 6 बजे पोस्ट कर देती है, और मालिक ज़रूरत पड़ने पर समय बदल सकता है।"],
+  f_h2: ["Get started with Riya", "रिया के साथ शुरू करें"],
+  f_lead: ["15-day free trial. Cancel anytime.", "15 दिन का फ़्री ट्रायल। कभी भी रद्द करें।"],
+  tab1: ["Sign up myself", "खुद साइन अप करें"], tab2: ["I need help", "मुझे मदद चाहिए"],
+  l_name: ["Your name", "आपका नाम"], l_shop: ["Shop name", "दुकान का नाम"], l_phone: ["WhatsApp number", "WhatsApp नंबर"], l_email: ["Email (optional)", "ईमेल (वैकल्पिक)"],
+  b_start: ["Start my free trial", "मेरा फ़्री ट्रायल शुरू करें"],
+  d_h: ["Thank you!", "धन्यवाद!"], d_p: ["We have your details. We'll message you on WhatsApp to set up Riya.", "हमें आपकी जानकारी मिल गई है। रिया को सेट करने के लिए हम आपको WhatsApp पर संदेश करेंगे।"],
+  h_note: ["Choose a day and time that suits you. Our team will call or message you on WhatsApp.", "अपने लिए सुविधाजनक दिन और समय चुनें। हमारी टीम आपको कॉल या WhatsApp पर संदेश करेगी।"],
+  l_date: ["Day you are free", "आप किस दिन खाली हैं"], l_slot: ["Time that suits you", "आपके लिए सुविधाजनक समय"],
+  o_choose: ["Choose a time", "समय चुनें"], o1: ["10 AM to 12 noon", "सुबह 10 से दोपहर 12 बजे"], o2: ["12 noon to 2 PM", "दोपहर 12 से 2 बजे"], o3: ["2 PM to 4 PM", "दोपहर 2 से 4 बजे"], o4: ["4 PM to 6 PM", "शाम 4 से 6 बजे"], o5: ["6 PM to 8 PM", "शाम 6 से 8 बजे"],
+  b_book: ["Book my slot", "मेरा समय बुक करें"],
+  hd_h: ["Booked, thank you!", "बुक हो गया, धन्यवाद!"],
+  booked: ["We will contact you on {d}, {s}.", "हम आपसे {d}, {s} को संपर्क करेंगे।"],
+  err_signup: ["Please check your name, shop name and a 10-digit phone number.", "कृपया अपना नाम, दुकान का नाम और 10 अंकों का फ़ोन नंबर जाँचें।"],
+  err_help: ["Please check your name and a 10-digit phone number.", "कृपया अपना नाम और 10 अंकों का फ़ोन नंबर जाँचें।"],
+  err_date: ["Please choose a day from today onwards.", "कृपया आज या उसके बाद का दिन चुनें।"],
+  err_slot: ["Please choose a time.", "कृपया समय चुनें।"],
+  err_send: ["We couldn't send this just now. Please try again in a moment.", "अभी भेजा नहीं जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें।"],
+  sending: ["Sending…", "भेज रहे हैं…"],
+  q_h2: ["Good to know", "जानने लायक बातें"],
+  q1: ["Will anything be posted without my approval?", "क्या मेरी मंज़ूरी के बिना कुछ पोस्ट होगा?"], a1: ["You approve each post on WhatsApp. If you don't answer, Riya publishes at 6 PM. You can change that time or turn it off.", "आप हर पोस्ट WhatsApp पर मंज़ूर करते हैं। अगर आप जवाब नहीं देते, तो रिया शाम 6 बजे पोस्ट कर देती है। आप यह समय बदल सकते हैं या इसे बंद कर सकते हैं।"],
+  q2: ["Which languages does Riya use?", "रिया कौन सी भाषाओं में काम करती है?"], a2: ["English and 10 Indian languages: Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia.", "अंग्रेज़ी और 10 भारतीय भाषाएँ: तमिल, हिन्दी, तेलुगु, कन्नड़, मलयालम, मराठी, बंगाली, गुजराती, पंजाबी और ओड़िया।"],
+  q3: ["What does it cost?", "इसकी कीमत क्या है?"], a3: ["Riya has a monthly price plus GST and a 15-day free trial. You can cancel anytime.", "रिया की एक मासिक कीमत है (GST अलग) और 15 दिन का फ़्री ट्रायल मिलता है। आप कभी भी रद्द कर सकते हैं।"]
+};
+
+/* Sample captions. Samples only: have a native speaker check before launch. */
+var LANGS = [
+  ["en", "English", "New arrival! Soft cotton kurti, all sizes in stock."],
+  ["hi", "हिन्दी", "नई आमद! मुलायम कॉटन कुर्ती, सभी साइज़ उपलब्ध।"],
+  ["ta", "தமிழ்", "புதிய வரவு! மென்மையான காட்டன் குர்தி, எல்லா அளவுகளும் கிடைக்கும்."],
+  ["te", "తెలుగు", "కొత్త కలెక్షన్! మెత్తని కాటన్ కుర్తీ, అన్ని సైజులు అందుబాటులో ఉన్నాయి."],
+  ["kn", "ಕನ್ನಡ", "ಹೊಸ ಸಂಗ್ರಹ! ಮೃದುವಾದ ಕಾಟನ್ ಕುರ್ತಿ, ಎಲ್ಲಾ ಗಾತ್ರಗಳು ಲಭ್ಯ."],
+  ["ml", "മലയാളം", "പുതിയ കളക്ഷൻ! മൃദുവായ കോട്ടൺ കുർത്തി, എല്ലാ വലുപ്പങ്ങളും ലഭ്യമാണ്."],
+  ["mr", "मराठी", "नवीन आगमन! मऊ कॉटन कुर्ती, सर्व साईज उपलब्ध."],
+  ["bn", "বাংলা", "নতুন কালেকশন! নরম কটন কুর্তি, সব সাইজ পাওয়া যাচ্ছে।"],
+  ["gu", "ગુજરાતી", "નવું કલેક્શન! નરમ કોટન કુર્તી, બધી સાઇઝ ઉપલબ્ધ."],
+  ["pa", "ਪੰਜਾਬੀ", "ਨਵਾਂ ਕਲੈਕਸ਼ਨ! ਨਰਮ ਕਾਟਨ ਕੁਰਤੀ, ਸਾਰੇ ਸਾਈਜ਼ ਉਪਲਬਧ।"],
+  ["or", "ଓଡ଼ିଆ", "ନୂଆ କଲେକସନ! ନରମ କଟନ କୁର୍ତ୍ତି, ସମସ୍ତ ସାଇଜ୍ ଉପଲବ୍ଧ।"]
+];
+var STYLES = ["magazine", "photo-cards", "3d-gallery", "curtain", "split-screen", "film-strip", "color-frame", "3d-stage", "full-screen"];
+
+/* ---------- language switch (English / Hindi) ---------- */
+var lang = "en", firstName = "";
+function t(k, v) {
+  var s = (T[k] || [k, k])[lang === "hi" ? 1 : 0];
+  if (v) Object.keys(v).forEach(function (x) { s = s.replace("{" + x + "}", v[x]); });
+  return s;
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(function (e) { if (T[e.dataset.t]) e.innerHTML = t(e.dataset.t); });
+  if (firstName) $("hi").textContent = (lang === "hi" ? "नमस्ते " : "Hi ") + firstName;
+  document.querySelectorAll(".langbar button").forEach(function (b) { b.className = b.dataset.l === lang ? "on" : ""; });
+  document.querySelectorAll(".card p").forEach(function (p) { p.textContent = t("sty_" + p.dataset.s); });
+  var hd = $("hdonetxt"); if (hd.dataset.d) hd.textContent = t("booked", { d: hd.dataset.d, s: hd.dataset.s });
+  document.title = lang === "hi" ? "रिया से मिलिए · आपकी AI स्टाफ़" : "Meet Riya · Your AI staff";
+}
+document.querySelectorAll(".langbar button").forEach(function (b) {
+  b.onclick = function () { lang = b.dataset.l; try { localStorage.setItem("riya_lang", lang); } catch (e) {} applyLang(); };
+});
+
+/* ---------- greeting (?n=Name) and language (?lang=hi) ---------- */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var saved = ""; try { saved = localStorage.getItem("riya_lang") || ""; } catch (e) {}
+  var l = q.get("lang") || saved; if (l === "hi" || l === "en") lang = l;
+  var m = (q.get("n") || "").normalize("NFC").match(/^[\p{L}][\p{L}\p{M} .'-]{0,29}/u);
+  firstName = m ? m[0].trim().split(/\s+/)[0] : "";
+  if (firstName) { $("name").value = firstName; $("hname").value = firstName; }
+})();
+
+/* ---------- sample captions in every language ---------- */
+(function () {
+  var box = $("pills"), cap = $("cap");
+  function show(i) {
+    cap.textContent = LANGS[i][2]; cap.lang = LANGS[i][0];
+    Array.prototype.forEach.call(box.children, function (b, k) { b.className = k === i ? "on" : ""; b.setAttribute("aria-selected", String(k === i)); });
+  }
+  LANGS.forEach(function (l, i) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = l[1]; b.lang = l[0];
+    b.onclick = function () { show(i); }; box.appendChild(b);
+  });
+  show(1);
+})();
+
+/* ---------- demo video ---------- */
+(function () {
+  var u = (DEMO_VIDEO_URL || "").trim(), box = $("demoVideo");
+  var yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+  if (yt) box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0" title="Riya demo video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  else if (/^https:\/\/.+\.mp4(\?.*)?$/i.test(u)) { var v = document.createElement("video"); v.src = u; v.controls = true; v.playsInline = true; v.preload = "metadata"; box.textContent = ""; box.appendChild(v); }
+})();
+
+/* ---------- video styles (video loads only on tap) ---------- */
+(function () {
+  var strip = $("strip");
+  STYLES.forEach(function (id) {
+    var card = document.createElement("div"); card.className = "card";
+    var th = document.createElement("div"); th.className = "thumb";
+    th.innerHTML = '<img src="assets/styles/' + id + '.jpg" alt="" loading="lazy"><button type="button" aria-label="Play"><span class="play">▶</span></button>';
+    th.querySelector("button").onclick = function () {
+      strip.querySelectorAll("video").forEach(function (v) { v.pause(); });
+      th.innerHTML = '<video src="assets/styles/' + id + '.mp4" poster="assets/styles/' + id + '.jpg" autoplay muted loop playsinline controls></video>';
+    };
+    card.appendChild(th);
+    var p = document.createElement("p"); p.dataset.s = id; card.appendChild(p); strip.appendChild(card);
+  });
+})();
+
+/* ---------- scroll reveal + sticky bar ---------- */
+(function () {
+  var els = document.querySelectorAll(".rv");
+  els.forEach(function (el, i) { el.style.setProperty("--d", (i % 3) * 0.08 + "s"); });
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  var hero = document.querySelector(".hero"), bar = $("sticky"), form = $("signup");
+  if (hero && bar && "IntersectionObserver" in window) {
+    var past = false, atForm = false;
+    function upd() { bar.classList.toggle("show", past && !atForm); }
+    new IntersectionObserver(function (es) { past = !es[0].isIntersecting; upd(); }).observe(hero);
+    new IntersectionObserver(function (es) { atForm = es[0].isIntersecting; upd(); }).observe(form);
+  }
+})();
+
+/* ---------- tabs: sign up / need help (calendar link replaces the help tab) ---------- */
+(function () {
+  var cal = (CALENDAR_URL || "").trim(), hasCal = /^https:\/\//.test(cal);
+  function pick(which) {
+    var help = which === "help" && !hasCal;
+    $("form").hidden = help || !$("done").hidden; $("hform").hidden = !help || !$("hdone").hidden;
+    $("tabSignup").className = help ? "" : "on"; $("tabHelp").className = help ? "on" : "";
+    $("tabSignup").setAttribute("aria-selected", String(!help)); $("tabHelp").setAttribute("aria-selected", String(help));
+  }
+  $("tabSignup").onclick = function () { pick("signup"); };
+  $("tabHelp").onclick = function () { pick("help"); };
+  document.querySelectorAll("a[data-tab]").forEach(function (a) {
+    if (hasCal && a.dataset.tab === "help") { a.href = cal; a.target = "_blank"; a.rel = "noopener"; return; }
+    a.addEventListener("click", function () { pick(a.dataset.tab); });
+  });
+  if (hasCal) $("tabs").hidden = true;
+  var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  $("hdate").min = d.toISOString().slice(0, 10);
+})();
+
+/* ---------- forms → n8n webhook (payload includes lang) ---------- */
+function send(data, ok, fail) {
+  if (!WEBHOOK_URL) return fail();
+  fetch(WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+    .then(function (r) { if (!r.ok) throw 0; ok(); }).catch(fail);
+}
+$("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = e.target, err = $("err"), btn = $("send");
+  var data = { source: "riya-landing", type: "signup", lang: lang, name: f.name.value.trim(), shopName: f.shopName.value.trim(), phone: f.phone.value.replace(/[\s()-]/g, ""), email: f.email.value.trim(), at: new Date().toISOString() };
+  function fail(k) { err.textContent = t(k || "err_send"); err.hidden = false; btn.disabled = false; btn.textContent = t("b_start"); }
+  err.hidden = true;
+  if (f.website.value) { f.hidden = true; $("done").hidden = false; return; }
+  if (!data.name || !data.shopName || !/^\+?\d{10,13}$/.test(data.phone) || (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))) return fail("err_signup");
+  btn.disabled = true; btn.textContent = t("sending");
+  send(data, function () { f.hidden = true; $("done").hidden = false; }, function () { fail(); });
+});
+$("hform").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = e.target, err = $("herr"), btn = $("hsend");
+  var data = { source: "riya-landing", type: "onboarding-help", lang: lang, name: f.name.value.trim(), phone: f.phone.value.replace(/[\s()-]/g, ""), date: f.date.value, slot: f.slot.value, at: new Date().toISOString() };
+  function fail(k) { err.textContent = t(k || "err_send"); err.hidden = false; btn.disabled = false; btn.textContent = t("b_book"); }
+  err.hidden = true;
+  if (f.website.value) { f.hidden = true; $("hdone").hidden = false; return; }
+  if (!data.name || !/^\+?\d{10,13}$/.test(data.phone)) return fail("err_help");
+  if (!data.date || data.date < f.date.min) return fail("err_date");
+  if (!data.slot) return fail("err_slot");
+  btn.disabled = true; btn.textContent = t("sending");
+  send(data, function () {
+    var lbl = f.slot.options[f.slot.selectedIndex].textContent;
+    var hd = $("hdonetxt"); hd.dataset.d = data.date; hd.dataset.s = lbl; hd.textContent = t("booked", { d: data.date, s: lbl });
+    f.hidden = true; $("hdone").hidden = false;
+  }, function () { fail(); });
+});
+
+applyLang();
+</script>
+</body>
+</html>
