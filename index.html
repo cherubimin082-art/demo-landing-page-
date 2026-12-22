@@ -42,6 +42,9 @@ h2{font-size:clamp(1.7rem,3.4vw,2.1rem)}
 .thumb button{position:absolute;inset:0;border:0;padding:0;background:rgba(0,0,0,.08);cursor:pointer}
 .thumb button:hover{background:rgba(0,0,0,.25)}
 .play{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:18px;margin:auto}
+.vstrip .card{flex:0 0 auto}
+.vstrip .thumb{height:340px;aspect-ratio:var(--r,9/16)}
+@media(max-width:600px){.vstrip .thumb{height:300px}}
 .card p{text-align:center;font-weight:600;font-size:13.5px;margin:8px 0 0}
 .note{font-size:13px;color:var(--slate);margin:6px 0 0}
 .dark{background:var(--navy);color:#fff}
@@ -165,11 +168,13 @@ input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(62,1
 details{transition:background .2s}details:hover{background:#fbfcff}
 details[open] summary{color:var(--blue2)}
 .done h2{animation:pop .6s cubic-bezier(.2,.8,.2,1.25) both}
-/* sticky mobile bar */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;gap:10px;transform:translateY(110%);transition:transform .35s ease}
-.sticky.show{transform:none}
-.sticky .btn{flex:1;padding:13px 10px;font-size:14.5px}
-@media(min-width:800px){.sticky{display:none}}
+/* floating bottom buttons (all screens) */
+.sticky{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;width:min(560px,calc(100% - 24px));padding:8px;border-radius:20px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 12px 36px rgba(20,20,60,.22);display:flex;gap:8px;transform:translate(-50%,0);transition:transform .35s ease,opacity .3s}
+.sticky.hide{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.sticky .btn{flex:1;padding:13px 10px;font-size:15px;justify-content:center;text-align:center}
+.sticky .short{display:none}
+@media(max-width:480px){.sticky .full{display:none}.sticky .short{display:inline}.sticky .btn{font-size:14.5px}}
+body{padding-bottom:90px}
 @media(max-width:799px){footer{padding-bottom:90px}}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
@@ -289,10 +294,6 @@ html.locked body>*:not(.gate){display:none!important}
     <p class="eyebrow" id="hi" data-t="welcome">Welcome</p>
     <h1 data-t="h1">Meet <span class="grad">Riya</span>, your AI Digital Marketing Expert for your boutique!</h1>
     <p class="lead" data-t="lead">Riya makes your daily product video, answers your customers and asks you on WhatsApp before anything goes out.</p>
-    <div class="btns">
-      <a class="btn primary" href="#signup" data-tab="signup" data-t="signup_btn">Sign up by yourself</a>
-      <a class="btn" id="help" href="#signup" data-tab="help" data-t="help_btn">Need help to onboard</a>
-    </div>
   </div>
   <div class="pic">
     <div class="photo"><img src="assets/riya.jpg" alt="Riya, boutique marketing agent" width="640" height="800"></div>
@@ -303,9 +304,10 @@ html.locked body>*:not(.gate){display:none!important}
 </div></div>
 
 <!-- ============ VIDEO ============ -->
-<section style="padding-top:28px;padding-bottom:0"><div class="wrap">
+<section style="padding-top:28px;padding-bottom:20px"><div class="wrap">
   <h2 class="rv" data-t="v_h2">See Riya at work</h2>
-  <div class="videobox rv" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div>
+  <p class="lead" style="max-width:640px" data-t="v_lead">Real videos made by Riya. Tap one to watch.</p>
+  <div class="strip vstrip rv" id="vstrip"></div>
 </div></section>
 
 <!-- ============ LANGUAGES ============ -->
@@ -433,13 +435,14 @@ html.locked body>*:not(.gate){display:none!important}
 </div></section>
 
 <footer>© Riya</footer>
-<div class="sticky" id="sticky"><a class="btn primary" href="#signup" data-tab="signup" data-t="signup_btn">Sign up by yourself</a><a class="btn" id="help3" href="#signup" data-tab="help" data-t="help_short">Need help</a></div>
+<div class="sticky show" id="sticky"><a class="btn primary" href="#signup" data-tab="signup" data-t="signup_btn">Sign up by yourself</a><a class="btn" id="help3" href="#signup" data-tab="help"><span class="full" data-t="help_btn">Need help to onboard</span><span class="short" data-t="help_short">Need help</span></a></div>
 
 <script>
 /* ============ SETTINGS: edit these three lines ============ */
 var WEBHOOK_URL = "";        // your n8n webhook that receives the sign-up and booking forms (https://...)
+var SIGNUP_URL = "https://sevai.cherubim.in/";   // "Sign up by yourself" opens this page
+var WHATSAPP_NUMBER = "917080701982";   // "Need help to onboard": the filled form opens WhatsApp to this number (country code, digits only)
 var CALENDAR_URL = "";       // later: your calendar booking link. If set, "Need help to onboard" opens it instead of the form
-var DEMO_VIDEO_URL = "";     // a YouTube link or a .mp4 link for the demo video
 var REQUIRE_NUMBER_CHECK = false; // set to true once n8n can answer the "verify" request (see handoff). Then only phone numbers in the leads sheet can open the page
 /* ========================================================== */
 
@@ -477,6 +480,7 @@ var T = {
   lg_lead: ["English and 10 Indian languages. Tap one to see a sample caption.", "अंग्रेज़ी और 10 भारतीय भाषाएँ। नमूना कैप्शन देखने के लिए किसी एक पर टैप करें।"],
   lg_cap: ["Sample caption", "नमूना कैप्शन"],
   lg_note: ["Samples only. Riya writes in the language you choose.", "ये केवल नमूने हैं। रिया आपकी चुनी हुई भाषा में लिखती है।"],
+  v_lead: ["Real videos made by Riya. Tap one to watch.", "Riya के बनाए असली वीडियो। देखने के लिए टैप करें।"],
   v_h2: ["See Riya at work", "रिया को काम करते देखें"],
   v_soon: ["Demo video coming soon", "डेमो वीडियो जल्द आ रहा है"],
   st_h2: ["What Riya makes for you", "रिया आपके लिए क्या बनाती है"],
@@ -513,7 +517,7 @@ var T = {
   o_choose: ["Choose a time", "समय चुनें"], o1: ["10 AM to 12 noon", "सुबह 10 से दोपहर 12 बजे"], o2: ["12 noon to 2 PM", "दोपहर 12 से 2 बजे"], o3: ["2 PM to 4 PM", "दोपहर 2 से 4 बजे"], o4: ["4 PM to 6 PM", "शाम 4 से 6 बजे"], o5: ["6 PM to 8 PM", "शाम 6 से 8 बजे"],
   b_book: ["Book my slot", "मेरा समय बुक करें"],
   hd_h: ["Booked, thank you!", "बुक हो गया, धन्यवाद!"],
-  booked: ["We will contact you on {d}, {s}.", "हम आपसे {d}, {s} को संपर्क करेंगे।"],
+  booked: ["WhatsApp is open with your details. Please press Send to confirm. We will contact you on {d}, {s}.", "आपकी जानकारी के साथ WhatsApp खुल गया है। पक्का करने के लिए Send दबाएँ। हम आपसे {d}, {s} को संपर्क करेंगे।"],
   err_signup: ["Please check your name, shop name and a 10-digit phone number.", "कृपया अपना नाम, दुकान का नाम और 10 अंकों का फ़ोन नंबर जाँचें।"],
   err_help: ["Please check your name and a 10-digit phone number.", "कृपया अपना नाम और 10 अंकों का फ़ोन नंबर जाँचें।"],
   err_date: ["Please choose a day from today onwards.", "कृपया आज या उसके बाद का दिन चुनें।"],
@@ -586,12 +590,19 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
   show(1);
 })();
 
-/* ---------- demo video ---------- */
+/* ---------- Riya's own videos (load only on tap) ---------- */
 (function () {
-  var u = (DEMO_VIDEO_URL || "").trim(), box = $("demoVideo");
-  var yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
-  if (yt) box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0" title="Riya demo video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
-  else if (/^https:\/\/.+\.mp4(\?.*)?$/i.test(u)) { var v = document.createElement("video"); v.src = u; v.controls = true; v.playsInline = true; v.preload = "metadata"; box.textContent = ""; box.appendChild(v); }
+  var strip = $("vstrip"), L = [["v01",1,1],["v02",9,16],["v03",9,16],["v04",4,5],["v05",9,16],["v06",4,5],["v07",16,9],["v08",1,1],["v09",4,5],["v10",1,1],["v11",16,9]];
+  L.forEach(function (x) {
+    var card = document.createElement("div"); card.className = "card";
+    var th = document.createElement("div"); th.className = "thumb"; th.style.setProperty("--r", x[1] + "/" + x[2]);
+    th.innerHTML = '<img src="assets/riya-videos/' + x[0] + '.jpg" alt="Video made by Riya" loading="lazy"><button type="button" aria-label="Play"><span class="play">▶</span></button>';
+    th.querySelector("button").onclick = function () {
+      strip.querySelectorAll("video").forEach(function (v) { v.pause(); });
+      th.innerHTML = '<video src="assets/riya-videos/' + x[0] + '.mp4" poster="assets/riya-videos/' + x[0] + '.jpg" autoplay playsinline controls></video>';
+    };
+    card.appendChild(th); strip.appendChild(card);
+  });
 })();
 
 /* ---------- video styles (video loads only on tap) ---------- */
@@ -621,12 +632,9 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     els.forEach(function (e) { io.observe(e); });
   }
-  var hero = document.querySelector(".hero"), bar = $("sticky"), form = $("signup");
-  if (hero && bar && "IntersectionObserver" in window) {
-    var past = false, atForm = false;
-    function upd() { bar.classList.toggle("show", past && !atForm); }
-    new IntersectionObserver(function (es) { past = !es[0].isIntersecting; upd(); }).observe(hero);
-    new IntersectionObserver(function (es) { atForm = es[0].isIntersecting; upd(); }).observe(form);
+  var bar = $("sticky"), form = $("signup");
+  if (bar && form && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { bar.classList.toggle("hide", es[0].isIntersecting); }).observe(form);
   }
 })();
 
@@ -641,10 +649,17 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
   }
   $("tabSignup").onclick = function () { pick("signup"); };
   $("tabHelp").onclick = function () { pick("help"); };
+  var su = String(SIGNUP_URL || "").trim(), hasSu = /^https:\/\//.test(su);
   document.querySelectorAll("a[data-tab]").forEach(function (a) {
+    if (hasSu && a.dataset.tab === "signup") { a.href = su; a.target = "_blank"; a.rel = "noopener"; return; }
     if (hasCal && a.dataset.tab === "help") { a.href = cal; a.target = "_blank"; a.rel = "noopener"; return; }
     a.addEventListener("click", function () { pick(a.dataset.tab); });
   });
+  if (hasSu) {
+    $("tabSignup").onclick = function () { window.open(su, "_blank", "noopener"); };
+    if (hasCal) { $("signup").hidden = true; }
+    else pick("help");
+  }
   if (hasCal) $("tabs").hidden = true;
   var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   $("hdate").min = d.toISOString().slice(0, 10);
@@ -677,12 +692,19 @@ $("hform").addEventListener("submit", function (e) {
   if (!data.name || !/^\+?\d{10,13}$/.test(data.phone)) return fail("err_help");
   if (!data.date || data.date < f.date.min) return fail("err_date");
   if (!data.slot) return fail("err_slot");
-  btn.disabled = true; btn.textContent = t("sending");
-  send(data, function () {
-    var lbl = f.slot.options[f.slot.selectedIndex].textContent;
+  var lbl = f.slot.options[f.slot.selectedIndex].textContent;
+  var wa = String(WHATSAPP_NUMBER || "").replace(/\D/g, "");
+  if (wa.length >= 10) {
+    var msg = (lang === "hi" ? "नमस्ते, मुझे Riya शुरू करने में मदद चाहिए।" : "Hi, I need help to get started with Riya.") +
+      "\nName: " + data.name + "\nPhone: " + data.phone + "\nDate: " + data.date + "\nTime: " + data.slot;
+    window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  }
+  function finish() {
     var hd = $("hdonetxt"); hd.dataset.d = data.date; hd.dataset.s = lbl; hd.textContent = t("booked", { d: data.date, s: lbl });
     f.hidden = true; $("hdone").hidden = false;
-  }, function () { fail(); });
+  }
+  if (WEBHOOK_URL) { send(data, function () {}, function () {}); }
+  finish();
 });
 
 /* ---------- number gate: only numbers in the leads sheet can open the demo ----------
