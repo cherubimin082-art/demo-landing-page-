@@ -225,6 +225,14 @@ section{padding:52px 0}
 html[lang=hi] .eyebrow,html[lang=hi] .langcard small,html[lang=hi] .tag{letter-spacing:0;text-transform:none}
 html[lang=hi] .eyebrow{font-size:14px}
 html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
+.gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:#fbfcff;overflow:auto}
+.gate[hidden]{display:none!important}
+.gate .box{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 26px;box-shadow:0 30px 70px -40px rgba(48,90,198,.5);text-align:center}
+.gate .box img{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:3px solid #f3cfe3}
+.gate h1{font-size:26px;line-height:1.2}
+.gate p.sm{color:var(--slate);margin:10px 0 18px;font-size:15.5px}
+.gate form{box-shadow:none;border:0;padding:0;margin:0;text-align:left}
+html.locked body>*:not(.gate){display:none!important}
 .langbar{position:absolute;top:14px;right:16px;z-index:5;display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 6px 18px -10px rgba(15,23,42,.4)}
 .langbar button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:600 13.5px inherit;font-family:inherit;cursor:pointer;color:var(--slate)}
 .langbar button.on{background:var(--ink);color:#fff}
@@ -233,7 +241,7 @@ html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
 @media(min-width:760px){.chgrid{grid-template-columns:repeat(3,1fr);gap:16px}}
 .ch{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;transition:transform .3s,box-shadow .3s}
 .ch:hover{transform:translateY(-4px);box-shadow:0 20px 36px -24px rgba(48,90,198,.5)}
-.ch .bd{width:40px;height:40px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-bottom:10px}
+.ch .bd{width:44px;height:44px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-bottom:10px}
 .ch b{display:block;font-size:15.5px}
 .ch p{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--slate)}
 .ch.soonc{background:#fafbff;border-style:dashed}
@@ -258,6 +266,21 @@ html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
 </head>
 <body>
 
+<!-- ============ NUMBER GATE (shown only when REQUIRE_NUMBER_CHECK is true) ============ -->
+<div class="gate" id="gate" hidden>
+  <div class="langbar" role="group" aria-label="Language"><button type="button" data-l="en" class="on">English</button><button type="button" data-l="hi">हिन्दी</button></div>
+  <div class="box">
+    <img src="assets/riya.jpg" alt="Riya" width="84" height="84">
+    <h1 data-t="g_h">Welcome to Riya</h1>
+    <p class="sm" data-t="g_p">Enter the WhatsApp number where you received our message to open the demo.</p>
+    <form id="gform" novalidate>
+      <div><label for="gphone" data-t="l_phone">WhatsApp number</label><input id="gphone" name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="+91 98765 43210"></div>
+      <p class="err" id="gerr" role="alert" hidden></p>
+      <button class="btn primary" type="submit" id="gsend" data-t="g_btn">Open the demo</button>
+    </form>
+  </div>
+</div>
+
 <!-- ============ HERO ============ -->
 <div class="hero"><div class="dots"></div>
   <div class="langbar" role="group" aria-label="Language"><button type="button" data-l="en" class="on">English</button><button type="button" data-l="hi">हिन्दी</button></div>
@@ -279,6 +302,30 @@ html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
   </div>
 </div></div>
 
+<!-- ============ VIDEO ============ -->
+<section style="padding-top:28px;padding-bottom:0"><div class="wrap">
+  <h2 class="rv" data-t="v_h2">See Riya at work</h2>
+  <div class="videobox rv" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div>
+</div></section>
+
+<!-- ============ LANGUAGES ============ -->
+<section style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow" data-t="lg_eyebrow">Your language</p>
+  <h2 class="rv" data-t="lg_h2">Riya writes in your customers' language</h2>
+  <p class="lead" style="max-width:640px" data-t="lg_lead">English and 10 Indian languages. Tap one to see a sample caption.</p>
+  <div class="pills" id="pills" role="tablist"></div>
+  <div class="langcard"><small data-t="lg_cap">Sample caption</small><div class="cap" id="cap" lang="en"></div></div>
+  <p class="note" data-t="lg_note">Samples only. Riya writes in the language you choose.</p>
+</div></section>
+
+<!-- ============ VIDEO + STYLES ============ -->
+<section style="padding-top:36px"><div class="wrap">
+  <h2 class="rv" data-t="st_h2">What Riya makes for you</h2>
+  <p class="lead" style="max-width:640px" data-t="st_lead">A new video every day, in a style that suits your shop. Tap one to watch.</p>
+  <div class="strip rv" id="strip"></div>
+  <p class="note" data-t="st_note">Sample video styles. Riya makes yours from your own dress photos.</p>
+</div></section>
+
 <!-- ============ HOW IT WORKS ============ -->
 <section><div class="wrap">
   <p class="eyebrow" data-t="how_eyebrow">How it works</p>
@@ -297,35 +344,13 @@ html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
   <p class="eyebrow" data-t="ch_eyebrow">Where Riya works</p>
   <h2 class="rv" data-t="ch_h2">Every place your customers are</h2>
   <div class="chgrid rv">
-    <div class="ch"><div class="bd" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)">IG</div><b>Instagram</b><p data-t="ch_ig">Your daily video reaches Instagram, so shoppers see your new arrivals every day.</p></div>
-    <div class="ch"><div class="bd" style="background:#1877f2">f</div><b>Facebook</b><p data-t="ch_fb">The same video goes to your Facebook page with no extra work.</p></div>
-    <div class="ch"><div class="bd" style="background:#e62117">▶</div><b>YouTube</b><p data-t="ch_yt">Videos go out as YouTube Shorts, so more people can find your shop.</p></div>
-    <div class="ch"><div class="bd" style="background:#34a853">G</div><b>Google</b><p data-t="ch_g">Fresh posts on your Google Business profile, and Riya replies to your Google reviews.</p></div>
-    <div class="ch"><div class="bd" style="background:#25d366">WA</div><b>WhatsApp</b><p data-t="ch_wa">You approve every video here. Riya also answers customers with the matching dress photo.</p></div>
-    <div class="ch"><div class="bd" style="background:#0a66c2">in</div><b>LinkedIn</b><p data-t="ch_li">Share your business story with a professional audience.</p></div>
+    <div class="ch"><div class="bd" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></div><b>Instagram</b><p data-t="ch_ig">Your daily video reaches Instagram, so shoppers see your new arrivals every day.</p></div>
+    <div class="ch"><div class="bd" style="background:#1877f2"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8z"/></svg></div><b>Facebook</b><p data-t="ch_fb">The same video goes to your Facebook page with no extra work.</p></div>
+    <div class="ch"><div class="bd" style="background:#e62117"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#e62117"/></svg></div><b>YouTube</b><p data-t="ch_yt">Videos go out as YouTube Shorts, so more people can find your shop.</p></div>
+    <div class="ch"><div class="bd" style="background:#34a853"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.6-.1-1.2-.2-1.8H12v3.4h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.300 3-7.100z"/><path fill="#fff" fill-opacity=".85" d="M12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.6-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22z"/><path fill="#fff" fill-opacity=".7" d="M6.400 14c-.2-.6-.3-1.300-.3-2s.1-1.400.3-2V7.400H3.100a10 10 0 0 0 0 9.200z"/><path fill="#fff" fill-opacity=".9" d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.400L6.400 10c.8-2.300 3-4.100 5.600-4.100z"/></svg></div><b>Google</b><p data-t="ch_g">Fresh posts on your Google Business profile, and Riya replies to your Google reviews.</p></div>
+    <div class="ch"><div class="bd" style="background:#25d366"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4 20l1.200-4.100A8 8 0 1 1 8.200 19z"/><path fill="#fff" d="M9.200 8.500c.3-.5.7-.4 1-.1l.7 1.300c.1.300 0 .6-.3.900l-.4.400c.6 1.100 1.500 2 2.700 2.600l.5-.5c.3-.3.600-.3.900-.1l1.300.7c.3.200.3.600 0 1-.7 1-1.900 1.200-3 .7-2-.9-3.500-2.400-4.200-4.300-.3-.9 0-1.700.8-2.600z"/></svg></div><b>WhatsApp</b><p data-t="ch_wa">You approve every video here. Riya also answers customers with the matching dress photo.</p></div>
+    <div class="ch"><div class="bd" style="background:#0a66c2"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="6.500" cy="6.500" r="1.800" fill="#fff"/><path fill="#fff" d="M5 9.500h3V19H5zM10 9.500h2.800v1.300c.5-.9 1.600-1.500 3-1.500 2.800 0 3.400 1.800 3.400 4.200V19h-3v-4.900c0-1.100 0-2.400-1.500-2.400s-1.700 1.100-1.700 2.300V19h-3z"/></svg></div><b>LinkedIn</b><p data-t="ch_li">Share your business story with a professional audience.</p></div>
   </div>
-</div></section>
-
-<!-- ============ LANGUAGES ============ -->
-<section style="padding-top:20px"><div class="wrap">
-  <p class="eyebrow" data-t="lg_eyebrow">Your language</p>
-  <h2 class="rv" data-t="lg_h2">Riya writes in your customers' language</h2>
-  <p class="lead" style="max-width:640px" data-t="lg_lead">English and 10 Indian languages. Tap one to see a sample caption.</p>
-  <div class="pills" id="pills" role="tablist"></div>
-  <div class="langcard"><small data-t="lg_cap">Sample caption</small><div class="cap" id="cap" lang="en"></div></div>
-  <p class="note" data-t="lg_note">Samples only. Riya writes in the language you choose.</p>
-</div></section>
-
-<!-- ============ VIDEO + STYLES ============ -->
-<section style="padding-top:20px;padding-bottom:0"><div class="wrap">
-  <h2 class="rv" data-t="v_h2">See Riya at work</h2>
-  <div class="videobox rv" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div>
-</div></section>
-<section style="padding-top:36px"><div class="wrap">
-  <h2 class="rv" data-t="st_h2">What Riya makes for you</h2>
-  <p class="lead" style="max-width:640px" data-t="st_lead">A new video every day, in a style that suits your shop. Tap one to watch.</p>
-  <div class="strip rv" id="strip"></div>
-  <p class="note" data-t="st_note">Sample video styles. Riya makes yours from your own dress photos.</p>
 </div></section>
 
 <!-- ============ COMING SOON ============ -->
@@ -354,12 +379,13 @@ html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
 <!-- ============ FORMS ============ -->
 <section class="signup" id="signup"><div class="wrap">
   <h2 class="center" data-t="f_h2">Get started with Riya</h2>
-  <p class="lead center" data-t="f_lead">15-day free trial. Cancel anytime.</p>
+  <p class="lead center" data-t="f_lead">7-day free trial. Cancel anytime.</p>
   <div class="tabs" role="tablist" id="tabs">
     <button type="button" role="tab" id="tabSignup" class="on" aria-selected="true" data-t="tab1">Sign up myself</button>
     <button type="button" role="tab" id="tabHelp" aria-selected="false" data-t="tab2">I need help</button>
   </div>
   <form id="form" class="rv" novalidate>
+    <p class="note" style="margin:0" data-t="f_note">Our team checks each request. Once approved, you get a simple step-by-step setup.</p>
     <div><label for="name" data-t="l_name">Your name</label><input id="name" name="name" required maxlength="60" autocomplete="name"></div>
     <div><label for="shopName" data-t="l_shop">Shop name</label><input id="shopName" name="shopName" required maxlength="80" autocomplete="organization"></div>
     <div><label for="phone" data-t="l_phone">WhatsApp number</label><input id="phone" name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" placeholder="+91 98765 43210"></div>
@@ -370,7 +396,7 @@ html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
   </form>
   <div class="done" id="done" hidden role="status">
     <h2 data-t="d_h">Thank you!</h2>
-    <p class="lead" data-t="d_p">We have your details. We'll message you on WhatsApp to set up Riya.</p>
+    <p class="lead" data-t="d_p">We have your details. Our team will check your request. Once it is approved, you will get a link to set up Riya yourself.</p>
   </div>
   <form id="hform" class="rv" novalidate hidden>
     <p class="note" style="margin:0" data-t="h_note">Choose a day and time that suits you. Our team will call or message you on WhatsApp.</p>
@@ -402,7 +428,7 @@ html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
   <div style="margin-top:28px;border-top:1px solid var(--line)">
     <details><summary data-t="q1">Will anything be posted without my approval?</summary><p data-t="a1">You approve each post on WhatsApp. If you don't answer, Riya publishes at 6 PM. You can change that time or turn it off.</p></details>
     <details><summary data-t="q2">Which languages does Riya use?</summary><p data-t="a2">English and 10 Indian languages: Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia.</p></details>
-    <details><summary data-t="q3">What does it cost?</summary><p data-t="a3">Riya has a monthly price plus GST and a 15-day free trial. You can cancel anytime.</p></details>
+    <details><summary data-t="q3">What does it cost?</summary><p data-t="a3">Riya has a monthly price plus GST and a 7-day free trial. You can cancel anytime.</p></details>
   </div>
 </div></section>
 
@@ -414,6 +440,7 @@ html[lang=hi] h1{line-height:1.28;font-size:clamp(1.9rem,4.4vw,2.8rem)}
 var WEBHOOK_URL = "";        // your n8n webhook that receives the sign-up and booking forms (https://...)
 var CALENDAR_URL = "";       // later: your calendar booking link. If set, "Need help to onboard" opens it instead of the form
 var DEMO_VIDEO_URL = "";     // a YouTube link or a .mp4 link for the demo video
+var REQUIRE_NUMBER_CHECK = false; // set to true once n8n can answer the "verify" request (see handoff). Then only phone numbers in the leads sheet can open the page
 /* ========================================================== */
 
 var $ = function (id) { return document.getElementById(id); };
@@ -470,11 +497,17 @@ var T = {
   ex2: ["The shop that sells in Tamil", "तमिल में बेचने वाली दुकान"], ex2d: ["Chooses Tamil when hiring. Captions and replies come in Tamil, and the owner approves in plain words.", "हायर करते समय तमिल चुनती है। कैप्शन और जवाब तमिल में आते हैं, और मालिक सरल शब्दों में मंज़ूरी देता है।"],
   ex3: ["The owner who is travelling", "यात्रा पर गया मालिक"], ex3d: ["Cannot reply for the day. Riya posts at 6 PM as set, and the owner can change that time whenever needed.", "दिन भर जवाब नहीं दे पाता। रिया तय समय शाम 6 बजे पोस्ट कर देती है, और मालिक ज़रूरत पड़ने पर समय बदल सकता है।"],
   f_h2: ["Get started with Riya", "रिया के साथ शुरू करें"],
-  f_lead: ["15-day free trial. Cancel anytime.", "15 दिन का फ़्री ट्रायल। कभी भी रद्द करें।"],
+  f_note: ["Our team checks each request. Once approved, you get a simple step-by-step setup.", "हमारी टीम हर अनुरोध की जाँच करती है। मंज़ूरी मिलने पर आपको आसान स्टेप-बाय-स्टेप सेटअप मिलेगा।"],
+  g_h: ["Welcome to Riya", "रिया में आपका स्वागत है"],
+  g_p: ["Enter the WhatsApp number where you received our message to open the demo.", "डेमो खोलने के लिए वही WhatsApp नंबर दर्ज करें जिस पर आपको हमारा संदेश मिला।"],
+  g_btn: ["Open the demo", "डेमो खोलें"], g_checking: ["Checking…", "जाँच रहे हैं…"],
+  g_fmt: ["Please enter a 10-digit phone number.", "कृपया 10 अंकों का फ़ोन नंबर दर्ज करें।"],
+  g_bad: ["We couldn't find this number. Please use the number where you got our WhatsApp message. If you still can't get in, reply to that message and our team will help.", "यह नंबर हमें नहीं मिला। कृपया वही नंबर दर्ज करें जिस पर आपको हमारा WhatsApp संदेश मिला। फिर भी न खुले तो उस संदेश का जवाब दें, हमारी टीम मदद करेगी।"],
+  f_lead: ["7-day free trial. Cancel anytime.", "7 दिन का फ़्री ट्रायल। कभी भी रद्द करें।"],
   tab1: ["Sign up myself", "खुद साइन अप करें"], tab2: ["I need help", "मुझे मदद चाहिए"],
   l_name: ["Your name", "आपका नाम"], l_shop: ["Shop name", "दुकान का नाम"], l_phone: ["WhatsApp number", "WhatsApp नंबर"], l_email: ["Email (optional)", "ईमेल (वैकल्पिक)"],
   b_start: ["Start my free trial", "मेरा फ़्री ट्रायल शुरू करें"],
-  d_h: ["Thank you!", "धन्यवाद!"], d_p: ["We have your details. We'll message you on WhatsApp to set up Riya.", "हमें आपकी जानकारी मिल गई है। रिया को सेट करने के लिए हम आपको WhatsApp पर संदेश करेंगे।"],
+  d_h: ["Thank you!", "धन्यवाद!"], d_p: ["We have your details. Our team will check your request. Once it is approved, you will get a link to set up Riya yourself.", "हमें आपकी जानकारी मिल गई है। हमारी टीम आपके अनुरोध की जाँच करेगी। मंज़ूरी मिलते ही आपको रिया को खुद सेट करने का लिंक मिलेगा।"],
   h_note: ["Choose a day and time that suits you. Our team will call or message you on WhatsApp.", "अपने लिए सुविधाजनक दिन और समय चुनें। हमारी टीम आपको कॉल या WhatsApp पर संदेश करेगी।"],
   l_date: ["Day you are free", "आप किस दिन खाली हैं"], l_slot: ["Time that suits you", "आपके लिए सुविधाजनक समय"],
   o_choose: ["Choose a time", "समय चुनें"], o1: ["10 AM to 12 noon", "सुबह 10 से दोपहर 12 बजे"], o2: ["12 noon to 2 PM", "दोपहर 12 से 2 बजे"], o3: ["2 PM to 4 PM", "दोपहर 2 से 4 बजे"], o4: ["4 PM to 6 PM", "शाम 4 से 6 बजे"], o5: ["6 PM to 8 PM", "शाम 6 से 8 बजे"],
@@ -490,7 +523,7 @@ var T = {
   q_h2: ["Good to know", "जानने लायक बातें"],
   q1: ["Will anything be posted without my approval?", "क्या मेरी मंज़ूरी के बिना कुछ पोस्ट होगा?"], a1: ["You approve each post on WhatsApp. If you don't answer, Riya publishes at 6 PM. You can change that time or turn it off.", "आप हर पोस्ट WhatsApp पर मंज़ूर करते हैं। अगर आप जवाब नहीं देते, तो रिया शाम 6 बजे पोस्ट कर देती है। आप यह समय बदल सकते हैं या इसे बंद कर सकते हैं।"],
   q2: ["Which languages does Riya use?", "रिया कौन सी भाषाओं में काम करती है?"], a2: ["English and 10 Indian languages: Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia.", "अंग्रेज़ी और 10 भारतीय भाषाएँ: तमिल, हिन्दी, तेलुगु, कन्नड़, मलयालम, मराठी, बंगाली, गुजराती, पंजाबी और ओड़िया।"],
-  q3: ["What does it cost?", "इसकी कीमत क्या है?"], a3: ["Riya has a monthly price plus GST and a 15-day free trial. You can cancel anytime.", "रिया की एक मासिक कीमत है (GST अलग) और 15 दिन का फ़्री ट्रायल मिलता है। आप कभी भी रद्द कर सकते हैं।"]
+  q3: ["What does it cost?", "इसकी कीमत क्या है?"], a3: ["Riya has a monthly price plus GST and a 7-day free trial. You can cancel anytime.", "रिया की एक मासिक कीमत है (GST अलग) और 7 दिन का फ़्री ट्रायल मिलता है। आप कभी भी रद्द कर सकते हैं।"]
 };
 
 /* Sample captions. Samples only: have a native speaker check before launch. */
@@ -626,7 +659,7 @@ function send(data, ok, fail) {
 $("form").addEventListener("submit", function (e) {
   e.preventDefault();
   var f = e.target, err = $("err"), btn = $("send");
-  var data = { source: "riya-landing", type: "signup", lang: lang, name: f.name.value.trim(), shopName: f.shopName.value.trim(), phone: f.phone.value.replace(/[\s()-]/g, ""), email: f.email.value.trim(), at: new Date().toISOString() };
+  var data = { source: "riya-landing", type: "signup", lang: lang, leadPhone: leadPhone, name: f.name.value.trim(), shopName: f.shopName.value.trim(), phone: f.phone.value.replace(/[\s()-]/g, ""), email: f.email.value.trim(), at: new Date().toISOString() };
   function fail(k) { err.textContent = t(k || "err_send"); err.hidden = false; btn.disabled = false; btn.textContent = t("b_start"); }
   err.hidden = true;
   if (f.website.value) { f.hidden = true; $("done").hidden = false; return; }
@@ -637,7 +670,7 @@ $("form").addEventListener("submit", function (e) {
 $("hform").addEventListener("submit", function (e) {
   e.preventDefault();
   var f = e.target, err = $("herr"), btn = $("hsend");
-  var data = { source: "riya-landing", type: "onboarding-help", lang: lang, name: f.name.value.trim(), phone: f.phone.value.replace(/[\s()-]/g, ""), date: f.date.value, slot: f.slot.value, at: new Date().toISOString() };
+  var data = { source: "riya-landing", type: "onboarding-help", lang: lang, leadPhone: leadPhone, name: f.name.value.trim(), phone: f.phone.value.replace(/[\s()-]/g, ""), date: f.date.value, slot: f.slot.value, at: new Date().toISOString() };
   function fail(k) { err.textContent = t(k || "err_send"); err.hidden = false; btn.disabled = false; btn.textContent = t("b_book"); }
   err.hidden = true;
   if (f.website.value) { f.hidden = true; $("hdone").hidden = false; return; }
@@ -651,6 +684,35 @@ $("hform").addEventListener("submit", function (e) {
     f.hidden = true; $("hdone").hidden = false;
   }, function () { fail(); });
 });
+
+/* ---------- number gate: only numbers in the leads sheet can open the demo ----------
+   Page sends  {source:"riya-landing", type:"verify", lang, phone}  to WEBHOOK_URL.
+   n8n must answer with JSON:  {"ok": true, "name": "Priya"}  or  {"ok": false}.   */
+var leadPhone = "";
+(function () {
+  function unlock(p, n) {
+    leadPhone = p;
+    if (n && !firstName) { var m = String(n).normalize("NFC").match(/^[\p{L}][\p{L}\p{M} .'-]{0,29}/u); firstName = m ? m[0].trim().split(/\s+/)[0] : ""; }
+    if (firstName) { $("name").value = firstName; $("hname").value = firstName; }
+    $("phone").value = p; $("hphone").value = p;
+    document.documentElement.classList.remove("locked"); $("gate").hidden = true; applyLang(); window.scrollTo(0, 0);
+  }
+  if (!REQUIRE_NUMBER_CHECK) return;
+  document.documentElement.classList.add("locked"); $("gate").hidden = false;
+  $("gform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("gerr"), btn = $("gsend"), p = $("gphone").value.replace(/[\s()-]/g, "");
+    function fail(k) { err.textContent = t(k); err.hidden = false; btn.disabled = false; btn.textContent = t("g_btn"); }
+    err.hidden = true;
+    if (!/^\+?\d{10,13}$/.test(p)) return fail("g_fmt");
+    if (!WEBHOOK_URL) return fail("err_send");
+    btn.disabled = true; btn.textContent = t("g_checking");
+    fetch(WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ source: "riya-landing", type: "verify", lang: lang, phone: p }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { if (j && (j.ok === true || j.found === true)) { unlock(p, j.name); } else fail("g_bad"); })
+      .catch(function () { fail("err_send"); });
+  });
+})();
 
 applyLang();
 </script>
