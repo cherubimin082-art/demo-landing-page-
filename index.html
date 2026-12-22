@@ -303,11 +303,10 @@ html.locked body>*:not(.gate){display:none!important}
   </div>
 </div></div>
 
-<!-- ============ VIDEO ============ -->
+<!-- ============ DEMO VIDEO ============ -->
 <section style="padding-top:28px;padding-bottom:20px"><div class="wrap">
   <h2 class="rv" data-t="v_h2">See Riya at work</h2>
-  <p class="lead" style="max-width:640px" data-t="v_lead">Real videos made by Riya. Tap one to watch.</p>
-  <div class="strip vstrip rv" id="vstrip"></div>
+  <div class="videobox rv" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div>
 </div></section>
 
 <!-- ============ LANGUAGES ============ -->
@@ -323,9 +322,9 @@ html.locked body>*:not(.gate){display:none!important}
 <!-- ============ VIDEO + STYLES ============ -->
 <section style="padding-top:36px"><div class="wrap">
   <h2 class="rv" data-t="st_h2">What Riya makes for you</h2>
-  <p class="lead" style="max-width:640px" data-t="st_lead">A new video every day, in a style that suits your shop. Tap one to watch.</p>
-  <div class="strip rv" id="strip"></div>
-  <p class="note" data-t="st_note">Sample video styles. Riya makes yours from your own dress photos.</p>
+  <p class="lead" style="max-width:640px" data-t="st_lead">Real videos made by Riya. Tap one to watch.</p>
+  <div class="strip vstrip rv" id="vstrip"></div>
+  <p class="note" data-t="st_note">Sample videos made by Riya.</p>
 </div></section>
 
 <!-- ============ HOW IT WORKS ============ -->
@@ -440,6 +439,7 @@ html.locked body>*:not(.gate){display:none!important}
 <script>
 /* ============ SETTINGS: edit these three lines ============ */
 var WEBHOOK_URL = "";        // your n8n webhook that receives the sign-up and booking forms (https://...)
+var DEMO_VIDEO_URL = "";     // a YouTube link or a .mp4 link for the demo video
 var SIGNUP_URL = "https://sevai.cherubim.in/";   // "Sign up by yourself" opens this page
 var WHATSAPP_NUMBER = "917080701982";   // "Need help to onboard": the filled form opens WhatsApp to this number (country code, digits only)
 var CALENDAR_URL = "";       // later: your calendar booking link. If set, "Need help to onboard" opens it instead of the form
@@ -480,15 +480,11 @@ var T = {
   lg_lead: ["English and 10 Indian languages. Tap one to see a sample caption.", "अंग्रेज़ी और 10 भारतीय भाषाएँ। नमूना कैप्शन देखने के लिए किसी एक पर टैप करें।"],
   lg_cap: ["Sample caption", "नमूना कैप्शन"],
   lg_note: ["Samples only. Riya writes in the language you choose.", "ये केवल नमूने हैं। रिया आपकी चुनी हुई भाषा में लिखती है।"],
-  v_lead: ["Real videos made by Riya. Tap one to watch.", "Riya के बनाए असली वीडियो। देखने के लिए टैप करें।"],
   v_h2: ["See Riya at work", "रिया को काम करते देखें"],
   v_soon: ["Demo video coming soon", "डेमो वीडियो जल्द आ रहा है"],
   st_h2: ["What Riya makes for you", "रिया आपके लिए क्या बनाती है"],
-  st_lead: ["A new video every day, in a style that suits your shop. Tap one to watch.", "हर दिन एक नया वीडियो, आपकी दुकान के अनुरूप स्टाइल में। देखने के लिए किसी पर टैप करें।"],
-  st_note: ["Sample video styles. Riya makes yours from your own dress photos.", "ये नमूना वीडियो स्टाइल हैं। रिया आपके अपने ड्रेस फ़ोटो से आपका वीडियो बनाती है।"],
-  sty_magazine: ["Magazine", "मैगज़ीन"], "sty_photo-cards": ["Photo cards", "फ़ोटो कार्ड"], "sty_3d-gallery": ["3D gallery", "3D गैलरी"],
-  sty_curtain: ["Curtain", "पर्दा"], "sty_split-screen": ["Split screen", "स्प्लिट स्क्रीन"], "sty_film-strip": ["Film strip", "फ़िल्म स्ट्रिप"],
-  "sty_color-frame": ["Colour frame", "रंगीन फ़्रेम"], "sty_3d-stage": ["3D stage", "3D स्टेज"], "sty_full-screen": ["Full screen", "फ़ुल स्क्रीन"],
+  st_lead: ["Real videos made by Riya. Tap one to watch.", "Riya के बनाए असली वीडियो। देखने के लिए टैप करें।"],
+  st_note: ["Sample videos made by Riya.", "ये Riya के बनाए नमूना वीडियो हैं।"],
   cs_eyebrow: ["Coming soon", "जल्द आ रहा है"],
   cs_h2: ["More from Riya is on the way", "रिया की और सुविधाएँ आ रही हैं"],
   cs1: ["Better motion posters", "और बेहतर मोशन पोस्टर"], cs1d: ["Richer, smoother posters for your festival and offer posts.", "आपके त्योहार और ऑफ़र पोस्ट के लिए ज़्यादा आकर्षक और स्मूद पोस्टर।"],
@@ -544,7 +540,6 @@ var LANGS = [
   ["pa", "ਪੰਜਾਬੀ", "ਨਵਾਂ ਕਲੈਕਸ਼ਨ! ਨਰਮ ਕਾਟਨ ਕੁਰਤੀ, ਸਾਰੇ ਸਾਈਜ਼ ਉਪਲਬਧ।"],
   ["or", "ଓଡ଼ିଆ", "ନୂଆ କଲେକସନ! ନରମ କଟନ କୁର୍ତ୍ତି, ସମସ୍ତ ସାଇଜ୍ ଉପଲବ୍ଧ।"]
 ];
-var STYLES = ["magazine", "photo-cards", "3d-gallery", "curtain", "split-screen", "film-strip", "color-frame", "3d-stage", "full-screen"];
 
 /* ---------- language switch (English / Hindi) ---------- */
 var lang = "en", firstName = "";
@@ -558,7 +553,6 @@ function applyLang() {
   document.querySelectorAll("[data-t]").forEach(function (e) { if (T[e.dataset.t]) e.innerHTML = t(e.dataset.t); });
   if (firstName) $("hi").textContent = (lang === "hi" ? "नमस्ते " : "Hi ") + firstName;
   document.querySelectorAll(".langbar button").forEach(function (b) { b.className = b.dataset.l === lang ? "on" : ""; });
-  document.querySelectorAll(".card p").forEach(function (p) { p.textContent = t("sty_" + p.dataset.s); });
   var hd = $("hdonetxt"); if (hd.dataset.d) hd.textContent = t("booked", { d: hd.dataset.d, s: hd.dataset.s });
   document.title = lang === "hi" ? "रिया से मिलिए · आपकी AI स्टाफ़" : "Meet Riya · Your AI staff";
 }
@@ -590,6 +584,14 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
   show(1);
 })();
 
+/* ---------- demo video ---------- */
+(function () {
+  var u = (DEMO_VIDEO_URL || "").trim(), box = $("demoVideo");
+  var yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+  if (yt) box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0" title="Riya demo video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  else if (/^https:\/\/.+\.mp4(\?.*)?$/i.test(u)) { var v = document.createElement("video"); v.src = u; v.controls = true; v.playsInline = true; v.preload = "metadata"; box.textContent = ""; box.appendChild(v); }
+})();
+
 /* ---------- Riya's own videos (load only on tap) ---------- */
 (function () {
   var strip = $("vstrip"), L = [["v01",1,1],["v02",9,16],["v03",9,16],["v04",4,5],["v05",9,16],["v06",4,5],["v07",16,9],["v08",1,1],["v09",4,5],["v10",1,1],["v11",16,9]];
@@ -602,22 +604,6 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
       th.innerHTML = '<video src="assets/riya-videos/' + x[0] + '.mp4" poster="assets/riya-videos/' + x[0] + '.jpg" autoplay playsinline controls></video>';
     };
     card.appendChild(th); strip.appendChild(card);
-  });
-})();
-
-/* ---------- video styles (video loads only on tap) ---------- */
-(function () {
-  var strip = $("strip");
-  STYLES.forEach(function (id) {
-    var card = document.createElement("div"); card.className = "card";
-    var th = document.createElement("div"); th.className = "thumb";
-    th.innerHTML = '<img src="assets/styles/' + id + '.jpg" alt="" loading="lazy"><button type="button" aria-label="Play"><span class="play">▶</span></button>';
-    th.querySelector("button").onclick = function () {
-      strip.querySelectorAll("video").forEach(function (v) { v.pause(); });
-      th.innerHTML = '<video src="assets/styles/' + id + '.mp4" poster="assets/styles/' + id + '.jpg" autoplay muted loop playsinline controls></video>';
-    };
-    card.appendChild(th);
-    var p = document.createElement("p"); p.dataset.s = id; card.appendChild(p); strip.appendChild(card);
   });
 })();
 
