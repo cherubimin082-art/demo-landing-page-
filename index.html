@@ -43,8 +43,12 @@ h2{font-size:clamp(1.7rem,3.4vw,2.1rem)}
 .thumb button:hover{background:rgba(0,0,0,.25)}
 .play{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:18px;margin:auto}
 .vstrip .card{flex:0 0 auto}
-.vstrip .thumb{height:340px;aspect-ratio:var(--r,9/16)}
-@media(max-width:600px){.vstrip .thumb{height:300px}}
+.vstrip{scroll-behavior:smooth;margin-top:16px}
+.vstrip .card p{font-size:14px}
+@media(prefers-reduced-motion:reduce){.vstrip{scroll-behavior:auto}}
+.vstrip{--h:340px}
+.vstrip .thumb{width:min(calc(var(--h) * var(--k,.5625)),calc(100vw - 56px));aspect-ratio:var(--r,9/16)}
+@media(max-width:600px){.vstrip{--h:300px}}
 .card p{text-align:center;font-weight:600;font-size:13.5px;margin:8px 0 0}
 .note{font-size:13px;color:var(--slate);margin:6px 0 0}
 .dark{background:var(--navy);color:#fff}
@@ -322,7 +326,8 @@ html.locked body>*:not(.gate){display:none!important}
 <!-- ============ VIDEO + STYLES ============ -->
 <section style="padding-top:36px"><div class="wrap">
   <h2 class="rv" data-t="st_h2">What Riya makes for you</h2>
-  <p class="lead" style="max-width:640px" data-t="st_lead">Real videos made by Riya. Tap one to watch.</p>
+  <p class="lead" style="max-width:640px" data-t="st_lead">Real videos made by Riya, in English and 10 Indian languages. Pick a language to watch.</p>
+  <div class="pills" id="vpills" role="tablist"></div>
   <div class="strip vstrip rv" id="vstrip"></div>
   <p class="note" data-t="st_note">Sample videos made by Riya.</p>
 </div></section>
@@ -483,7 +488,7 @@ var T = {
   v_h2: ["See Riya at work", "रिया को काम करते देखें"],
   v_soon: ["Demo video coming soon", "डेमो वीडियो जल्द आ रहा है"],
   st_h2: ["What Riya makes for you", "रिया आपके लिए क्या बनाती है"],
-  st_lead: ["Real videos made by Riya. Tap one to watch.", "Riya के बनाए असली वीडियो। देखने के लिए टैप करें।"],
+  st_lead: ["Real videos made by Riya, in English and 10 Indian languages. Pick a language to watch.", "Riya के बनाए असली वीडियो, अंग्रेज़ी और 10 भारतीय भाषाओं में। देखने के लिए भाषा चुनें।"],
   st_note: ["Sample videos made by Riya.", "ये Riya के बनाए नमूना वीडियो हैं।"],
   cs_eyebrow: ["Coming soon", "जल्द आ रहा है"],
   cs_h2: ["More from Riya is on the way", "रिया की और सुविधाएँ आ रही हैं"],
@@ -592,19 +597,52 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
   else if (/^https:\/\/.+\.mp4(\?.*)?$/i.test(u)) { var v = document.createElement("video"); v.src = u; v.controls = true; v.playsInline = true; v.preload = "metadata"; box.textContent = ""; box.appendChild(v); }
 })();
 
-/* ---------- Riya's own videos (load only on tap) ---------- */
+/* ---------- Riya's own videos: pick a language, the video slides in and plays ---------- */
 (function () {
-  var strip = $("vstrip"), L = [["v01",1,1],["v02",9,16],["v03",9,16],["v04",4,5],["v05",9,16],["v06",4,5],["v07",16,9],["v08",1,1],["v09",4,5],["v10",1,1],["v11",16,9]];
-  L.forEach(function (x) {
+  var strip = $("vstrip"), pills = $("vpills");
+  // language code -> [video file, width, height]
+  var V = { en: ["v02",9,16], hi: ["v04",4,5], ta: ["v10",1,1], te: ["v11",16,9], kn: ["v05",9,16], ml: ["v06",4,5],
+            mr: ["v07",16,9], bn: ["v01",1,1], gu: ["v03",9,16], pa: ["v09",4,5], or: ["v08",1,1] };
+  var cards = [], thumbs = [];
+  function setOn(i) { Array.prototype.forEach.call(pills.children, function (b, k) { b.className = k === i ? "on" : ""; b.setAttribute("aria-selected", String(k === i)); }); }
+  function play(i) {
+    var x = V[LANGS[i][0]], th = thumbs[i];
+    strip.querySelectorAll("video").forEach(function (v) { v.pause(); });
+    if (!th.querySelector("video")) th.innerHTML = '<video src="assets/riya-videos/' + x[0] + '.mp4" poster="assets/riya-videos/' + x[0] + '.jpg" autoplay playsinline controls></video>';
+    else th.querySelector("video").play();
+  }
+  function pos(c) { return c.getBoundingClientRect().left - strip.getBoundingClientRect().left + strip.scrollLeft; }
+  var lock = 0;
+  function go(i) {
+    lock = Date.now() + 1000;
+    setOn(i);
+    strip.scrollTo({ left: Math.max(0, pos(cards[i]) - 20) });
+    play(i);
+  }
+  LANGS.forEach(function (l, i) {
+    var x = V[l[0]];
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = l[1]; b.lang = l[0];
+    b.onclick = function () { go(i); }; pills.appendChild(b);
     var card = document.createElement("div"); card.className = "card";
-    var th = document.createElement("div"); th.className = "thumb"; th.style.setProperty("--r", x[1] + "/" + x[2]);
-    th.innerHTML = '<img src="assets/riya-videos/' + x[0] + '.jpg" alt="Video made by Riya" loading="lazy"><button type="button" aria-label="Play"><span class="play">▶</span></button>';
-    th.querySelector("button").onclick = function () {
-      strip.querySelectorAll("video").forEach(function (v) { v.pause(); });
-      th.innerHTML = '<video src="assets/riya-videos/' + x[0] + '.mp4" poster="assets/riya-videos/' + x[0] + '.jpg" autoplay playsinline controls></video>';
-    };
-    card.appendChild(th); strip.appendChild(card);
+    var th = document.createElement("div"); th.className = "thumb"; th.style.setProperty("--r", x[1] + "/" + x[2]); th.style.setProperty("--k", x[1] / x[2]);
+    th.innerHTML = '<img src="assets/riya-videos/' + x[0] + '.jpg" alt="Video made by Riya in ' + l[1] + '" loading="lazy"><button type="button" aria-label="Play"><span class="play">▶</span></button>';
+    th.querySelector("button").onclick = function () { go(i); };
+    card.appendChild(th);
+    var p = document.createElement("p"); p.textContent = l[1]; p.lang = l[0]; card.appendChild(p);
+    strip.appendChild(card); cards.push(card); thumbs.push(th);
   });
+  setOn(0);
+  // while swiping by hand, keep the highlighted language in step
+  var tm;
+  strip.addEventListener("scroll", function () {
+    clearTimeout(tm);
+    tm = setTimeout(function () {
+      if (Date.now() < lock) return;
+      var best = 0, d = 1e9;
+      cards.forEach(function (c, i) { var k = Math.abs(pos(c) - 20 - strip.scrollLeft); if (k < d) { d = k; best = i; } });
+      setOn(best);
+    }, 90);
+  }, { passive: true });
 })();
 
 /* ---------- scroll reveal + sticky bar ---------- */
