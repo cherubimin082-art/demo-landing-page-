@@ -253,7 +253,9 @@ html.locked body>*:not(.gate){display:none!important}
 .ch .bd{width:44px;height:44px;border-radius:12px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-bottom:10px}
 .ch b{display:block;font-size:15.5px}
 .ch p{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--slate)}
-.ch.soonc{background:#fafbff;border-style:dashed}
+.ch.soonc{background:#fafbff;border-style:dashed;transition:transform .25s,box-shadow .25s}
+.ch.soonc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(60,60,140,.12)}
+.ch.soonc .bd{width:50px;height:50px;border-radius:15px}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#fff4d6;color:#a16207;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .tag.ex{background:#eef2ff;color:var(--blue2)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -356,9 +358,9 @@ html.locked body>*:not(.gate){display:none!important}
   <p class="eyebrow" data-t="cs_eyebrow">Coming soon</p>
   <h2 class="rv" data-t="cs_h2">More from Riya is on the way</h2>
   <div class="soongrid rv">
-    <div class="ch soonc"><div class="bd" style="background:var(--rose)">🎞️</div><b data-t="cs1">Better motion posters</b><p data-t="cs1d">Richer, smoother posters for your festival and offer posts.</p></div>
-    <div class="ch soonc"><div class="bd" style="background:#6d5ce8">✨</div><b data-t="cs2">AI videos</b><p data-t="cs2d">Short AI-made videos, as an add-on for your shop.</p></div>
-    <div class="ch soonc"><div class="bd" style="background:var(--blue2)">📈</div><b data-t="cs3">Paid ads for leads</b><p data-t="cs3d">Ads that bring interested customers to your shop.</p></div>
+    <div class="ch soonc"><div class="bd" style="background:linear-gradient(135deg,#ff5f9e,#c026d3);box-shadow:0 8px 18px rgba(192,38,211,.35)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 3.6-1.7 1.2a11 11 0 0 0 5.3 5.3l1.2-1.7 3.600 1.300v2.600a2 2 0 0 1-2.200 2A15.500 15.500 0 0 1 4.600 5.700 2 2 0 0 1 6.600 3.500z" fill="#fff" stroke="none"/><path d="M15 4.500a5 5 0 0 1 4.500 4.500M15 8a2 2 0 0 1 1.500 1.500"/></svg></div><b data-t="cs1">AI voice calls</b><p data-t="cs1d">Riya calls your customers and answers their questions.</p></div>
+    <div class="ch soonc"><div class="bd" style="background:linear-gradient(135deg,#8b5cf6,#4f46e5);box-shadow:0 8px 18px rgba(79,70,229,.35)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.500l5-2.500v8l-5-2.500" /><path d="M8.500 10v4l3-2z" fill="#fff" stroke="none"/><path d="M19 2.500v3M17.500 4h3" /></svg></div><b data-t="cs2">AI videos</b><p data-t="cs2d">Short AI-made videos, as an add-on for your shop.</p></div>
+    <div class="ch soonc"><div class="bd" style="background:linear-gradient(135deg,#38bdf8,#2563eb);box-shadow:0 8px 18px rgba(37,99,235,.35)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V13M10 20V9M16 20v-5"/><path d="M4 8.500l5.500-4 4 3L20 3.500"/><path d="M15.500 3.500H20V8"/></svg></div><b data-t="cs3">Paid ads for leads</b><p data-t="cs3d">Ads that bring interested customers to your shop.</p></div>
   </div>
 </div></section>
 
@@ -482,7 +484,7 @@ var T = {
   st_h2: ["What Riya makes for you", "रिया आपके लिए क्या बनाती है"],
   cs_eyebrow: ["Coming soon", "जल्द आ रहा है"],
   cs_h2: ["More from Riya is on the way", "रिया की और सुविधाएँ आ रही हैं"],
-  cs1: ["Better motion posters", "और बेहतर मोशन पोस्टर"], cs1d: ["Richer, smoother posters for your festival and offer posts.", "आपके त्योहार और ऑफ़र पोस्ट के लिए ज़्यादा आकर्षक और स्मूद पोस्टर।"],
+  cs1: ["AI voice calls", "AI वॉइस कॉल"], cs1d: ["Riya calls your customers and answers their questions.", "रिया आपके ग्राहकों को कॉल करती है और उनके सवालों के जवाब देती है।"],
   cs2: ["AI videos", "AI वीडियो"], cs2d: ["Short AI-made videos, as an add-on for your shop.", "आपकी दुकान के लिए ऐड-ऑन के रूप में छोटे AI वीडियो।"],
   cs3: ["Paid ads for leads", "लीड के लिए पेड विज्ञापन"], cs3d: ["Ads that bring interested customers to your shop.", "ऐसे विज्ञापन जो इच्छुक ग्राहकों को आपकी दुकान तक लाएँ।"],
   ex_eyebrow: ["Examples", "उदाहरण"],
