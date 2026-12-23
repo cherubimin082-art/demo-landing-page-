@@ -313,23 +313,15 @@ html.locked body>*:not(.gate){display:none!important}
   <div class="videobox rv" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div>
 </div></section>
 
-<!-- ============ LANGUAGES ============ -->
+<!-- ============ LANGUAGES + VIDEOS ============ -->
 <section style="padding-top:20px"><div class="wrap">
   <p class="eyebrow" data-t="lg_eyebrow">Your language</p>
-  <h2 class="rv" data-t="lg_h2">Riya writes in your customers' language</h2>
-  <p class="lead" style="max-width:640px" data-t="lg_lead">English and 10 Indian languages. Tap one to see a sample caption.</p>
+  <h2 class="rv" data-t="st_h2">What Riya makes for you</h2>
+  <p class="lead" style="max-width:640px" data-t="lg_lead">Pick a language. Riya writes the caption and makes the video in it.</p>
   <div class="pills" id="pills" role="tablist"></div>
   <div class="langcard"><small data-t="lg_cap">Sample caption</small><div class="cap" id="cap" lang="en"></div></div>
-  <p class="note" data-t="lg_note">Samples only. Riya writes in the language you choose.</p>
-</div></section>
-
-<!-- ============ VIDEO + STYLES ============ -->
-<section style="padding-top:36px"><div class="wrap">
-  <h2 class="rv" data-t="st_h2">What Riya makes for you</h2>
-  <p class="lead" style="max-width:640px" data-t="st_lead">Real videos made by Riya, in English and 10 Indian languages. Pick a language to watch.</p>
-  <div class="pills" id="vpills" role="tablist"></div>
   <div class="strip vstrip rv" id="vstrip"></div>
-  <p class="note" data-t="st_note">Sample videos made by Riya.</p>
+  <p class="note" data-t="lg_note">Samples only. Riya makes yours in the language you choose.</p>
 </div></section>
 
 <!-- ============ HOW IT WORKS ============ -->
@@ -482,14 +474,12 @@ var T = {
   soon: ["Coming soon", "जल्द आ रहा है"],
   lg_eyebrow: ["Your language", "आपकी भाषा"],
   lg_h2: ["Riya writes in your customers' language", "रिया आपके ग्राहकों की भाषा में लिखती है"],
-  lg_lead: ["English and 10 Indian languages. Tap one to see a sample caption.", "अंग्रेज़ी और 10 भारतीय भाषाएँ। नमूना कैप्शन देखने के लिए किसी एक पर टैप करें।"],
+  lg_lead: ["Pick a language. Riya writes the caption and makes the video in it.", "भाषा चुनें। Riya उसी भाषा में कैप्शन लिखती है और वीडियो बनाती है।"],
   lg_cap: ["Sample caption", "नमूना कैप्शन"],
-  lg_note: ["Samples only. Riya writes in the language you choose.", "ये केवल नमूने हैं। रिया आपकी चुनी हुई भाषा में लिखती है।"],
+  lg_note: ["Samples only. Riya makes yours in the language you choose.", "ये केवल नमूने हैं। Riya आपकी चुनी हुई भाषा में बनाती है।"],
   v_h2: ["See Riya at work", "रिया को काम करते देखें"],
   v_soon: ["Demo video coming soon", "डेमो वीडियो जल्द आ रहा है"],
   st_h2: ["What Riya makes for you", "रिया आपके लिए क्या बनाती है"],
-  st_lead: ["Real videos made by Riya, in English and 10 Indian languages. Pick a language to watch.", "Riya के बनाए असली वीडियो, अंग्रेज़ी और 10 भारतीय भाषाओं में। देखने के लिए भाषा चुनें।"],
-  st_note: ["Sample videos made by Riya.", "ये Riya के बनाए नमूना वीडियो हैं।"],
   cs_eyebrow: ["Coming soon", "जल्द आ रहा है"],
   cs_h2: ["More from Riya is on the way", "रिया की और सुविधाएँ आ रही हैं"],
   cs1: ["Better motion posters", "और बेहतर मोशन पोस्टर"], cs1d: ["Richer, smoother posters for your festival and offer posts.", "आपके त्योहार और ऑफ़र पोस्ट के लिए ज़्यादा आकर्षक और स्मूद पोस्टर।"],
@@ -586,7 +576,8 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = l[1]; b.lang = l[0];
     b.onclick = function () { show(i); }; box.appendChild(b);
   });
-  show(1);
+  show(0);
+  window.showLang = show;
 })();
 
 /* ---------- demo video ---------- */
@@ -599,12 +590,12 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
 
 /* ---------- Riya's own videos: pick a language, the video slides in and plays ---------- */
 (function () {
-  var strip = $("vstrip"), pills = $("vpills");
+  var strip = $("vstrip"), pills = $("pills");
   // language code -> [video file, width, height]
   var V = { en: ["v02",9,16], hi: ["v04",4,5], ta: ["v10",1,1], te: ["v11",16,9], kn: ["v05",9,16], ml: ["v06",4,5],
             mr: ["v07",16,9], bn: ["v01",1,1], gu: ["v03",9,16], pa: ["v09",4,5], or: ["v08",1,1] };
   var cards = [], thumbs = [];
-  function setOn(i) { Array.prototype.forEach.call(pills.children, function (b, k) { b.className = k === i ? "on" : ""; b.setAttribute("aria-selected", String(k === i)); }); }
+  function setOn(i) { window.showLang(i); }
   function play(i) {
     var x = V[LANGS[i][0]], th = thumbs[i];
     strip.querySelectorAll("video").forEach(function (v) { v.pause(); });
@@ -621,8 +612,7 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
   }
   LANGS.forEach(function (l, i) {
     var x = V[l[0]];
-    var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = l[1]; b.lang = l[0];
-    b.onclick = function () { go(i); }; pills.appendChild(b);
+    pills.children[i].addEventListener("click", function () { go(i); });
     var card = document.createElement("div"); card.className = "card";
     var th = document.createElement("div"); th.className = "thumb"; th.style.setProperty("--r", x[1] + "/" + x[2]); th.style.setProperty("--k", x[1] / x[2]);
     th.innerHTML = '<img src="assets/riya-videos/' + x[0] + '.jpg" alt="Video made by Riya in ' + l[1] + '" loading="lazy"><button type="button" aria-label="Play"><span class="play">▶</span></button>';
@@ -631,7 +621,6 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
     var p = document.createElement("p"); p.textContent = l[1]; p.lang = l[0]; card.appendChild(p);
     strip.appendChild(card); cards.push(card); thumbs.push(th);
   });
-  setOn(0);
   // while swiping by hand, keep the highlighted language in step
   var tm;
   strip.addEventListener("scroll", function () {
