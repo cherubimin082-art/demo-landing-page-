@@ -30,6 +30,12 @@ h2{font-size:clamp(1.7rem,3.4vw,2.1rem)}
 .photo{width:100%;max-width:300px;margin:0 auto;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:linear-gradient(140deg,#f0789c,var(--rose))}
 .photo img{width:100%;height:100%;object-fit:cover}
 .videobox{margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f4f7fd;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--slate)}
+.vpair{display:grid;gap:18px;margin-top:28px}
+.vpair figure{margin:0}
+.vpair .videobox{margin-top:0;max-width:none}
+.vpair figcaption{text-align:center;font-weight:600;font-size:14.5px;margin-top:8px}
+@media(min-width:760px){.vpair{grid-template-columns:1fr 1fr;gap:24px;width:min(1260px,calc(100vw - 56px));margin-left:calc((100% - min(1260px,calc(100vw - 56px))) / 2)}}
+.vpair figcaption{font-size:15.5px}
 .videobox iframe,.videobox video{width:100%;height:100%;border:0}
 .ticks{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:14px 32px}
 @media(min-width:700px){.ticks{grid-template-columns:1fr 1fr}}
@@ -218,6 +224,7 @@ body{padding-bottom:90px}
 .signup form{margin-top:16px}
 section{padding:52px 0}
 .videobox{max-width:760px;margin-left:auto;margin-right:auto}
+.vpair .videobox{max-width:none}
 @media(max-width:759px){
   section{padding:36px 0}
   .hero .wrap{padding-top:34px;padding-bottom:30px;gap:24px}
@@ -312,7 +319,10 @@ html.locked body>*:not(.gate){display:none!important}
 <!-- ============ DEMO VIDEO ============ -->
 <section style="padding-top:28px;padding-bottom:20px"><div class="wrap">
   <h2 class="rv" data-t="v_h2">See Riya at work</h2>
-  <div class="videobox rv" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div>
+  <div class="vpair rv">
+    <figure><div class="videobox" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div><figcaption data-t="v_demo">Riya demo</figcaption></figure>
+    <figure><div class="videobox" id="setupVideo"><span data-t="v_soon">Demo video coming soon</span></div><figcaption data-t="v_setup">How to set up Riya</figcaption></figure>
+  </div>
 </div></section>
 
 <!-- ============ LANGUAGES + VIDEOS ============ -->
@@ -438,7 +448,8 @@ html.locked body>*:not(.gate){display:none!important}
 <script>
 /* ============ SETTINGS: edit these three lines ============ */
 var WEBHOOK_URL = "";        // your n8n webhook that receives the sign-up and booking forms (https://...)
-var DEMO_VIDEO_URL = "";     // a YouTube link or a .mp4 link for the demo video
+var DEMO_VIDEO_URL = "https://youtu.be/Iw_-fhaL36I";     // demo video (YouTube or .mp4 link)
+var SETUP_VIDEO_URL = "https://youtu.be/8Qy1-MpDrug";   // setup guide video (YouTube or .mp4 link)
 var SIGNUP_URL = "https://sevai.cherubim.in/request-access";   // "Sign up by yourself" opens this page
 var WHATSAPP_NUMBER = "917080701982";   // "Need help to onboard": the filled form opens WhatsApp to this number (country code, digits only)
 var CALENDAR_URL = "";       // later: your calendar booking link. If set, "Need help to onboard" opens it instead of the form
@@ -480,6 +491,7 @@ var T = {
   lg_cap: ["Sample caption", "नमूना कैप्शन"],
   lg_note: ["Samples only. Riya makes yours in the language you choose.", "ये केवल नमूने हैं। Riya आपकी चुनी हुई भाषा में बनाती है।"],
   v_h2: ["See Riya at work", "रिया को काम करते देखें"],
+  v_demo: ["Riya demo", "Riya डेमो"], v_setup: ["How to set up Riya", "Riya कैसे सेट करें"],
   v_soon: ["Demo video coming soon", "डेमो वीडियो जल्द आ रहा है"],
   st_h2: ["What Riya makes for you", "रिया आपके लिए क्या बनाती है"],
   cs_eyebrow: ["Coming soon", "जल्द आ रहा है"],
@@ -582,12 +594,15 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
   window.showLang = show;
 })();
 
-/* ---------- demo video ---------- */
+/* ---------- demo + setup videos ---------- */
 (function () {
-  var u = (DEMO_VIDEO_URL || "").trim(), box = $("demoVideo");
-  var yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
-  if (yt) box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0" title="Riya demo video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
-  else if (/^https:\/\/.+\.mp4(\?.*)?$/i.test(u)) { var v = document.createElement("video"); v.src = u; v.controls = true; v.playsInline = true; v.preload = "metadata"; box.textContent = ""; box.appendChild(v); }
+  function put(box, u) {
+    u = (u || "").trim();
+    var yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+    if (yt) box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0" title="Riya video" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    else if (/^https:\/\/.+\.mp4(\?.*)?$/i.test(u)) { var v = document.createElement("video"); v.src = u; v.controls = true; v.playsInline = true; v.preload = "metadata"; box.textContent = ""; box.appendChild(v); }
+  }
+  put($("demoVideo"), DEMO_VIDEO_URL); put($("setupVideo"), SETUP_VIDEO_URL);
 })();
 
 /* ---------- Riya's own videos: pick a language, the video slides in and plays ---------- */
