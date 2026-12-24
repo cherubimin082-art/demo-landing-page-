@@ -185,6 +185,48 @@ details[open] summary{color:var(--blue2)}
 @media(max-width:480px){.sticky .full{display:none}.sticky .short{display:inline}.sticky .btn{font-size:14.5px}}
 body{padding-bottom:90px}
 @media(max-width:799px){footer{padding-bottom:90px}}
+
+
+/* animated example chat */
+.wachat{max-width:380px;margin:28px auto 0;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -20px rgba(30,40,90,.35);background:#efe7dd}
+.wahead{display:flex;align-items:center;gap:10px;padding:11px 14px;background:#075e54;color:#fff}
+.wahead img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.wahead small{display:block;font-size:12px;opacity:.8}
+.wabody{padding:14px 12px 6px;display:flex;flex-direction:column;gap:9px;min-height:250px}
+.wachat .m{max-width:82%;padding:8px 11px;border-radius:12px;font-size:14.5px;line-height:1.4;opacity:0;transform:translateY(12px) scale(.96);box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.wachat .them{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.wachat .me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:3px}
+.wachat .wthumb{display:block;margin-top:7px;width:120px;border-radius:9px}
+.wachat.in .m{animation:wamsg .5s cubic-bezier(.2,.8,.2,1.15) forwards;animation-delay:calc(var(--i) * 1.4s + .5s)}
+@keyframes wamsg{to{opacity:1;transform:none}}
+.wanote{margin:0;padding:6px 0 10px;text-align:center;font-size:12px;color:#6b7280}
+/* ---- extra life: keeps visitors looking ---- */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#e4508c,#6d5ce8,#3e73fe);pointer-events:none}
+.sticky .btn.primary{animation:ring 2.4s ease-out infinite}
+.chgrid .ch{transition:transform .25s,box-shadow .25s,border-color .25s}
+.chgrid .ch:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(60,60,140,.14);border-color:#e7b9d3}
+.chgrid .ch .bd,.soongrid .ch .bd{animation:bobs 4.5s ease-in-out infinite}
+@keyframes bobs{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.chgrid .ch:nth-child(2n) .bd,.soongrid .ch:nth-child(2n) .bd{animation-delay:-1.5s}
+.chgrid .ch:nth-child(3n) .bd,.soongrid .ch:nth-child(3n) .bd{animation-delay:-3s}
+.cap.swap{animation:capin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes capin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.langcard{transition:box-shadow .3s}
+.pills button{transition:background .2s,color .2s,transform .2s}
+.pills button:hover{transform:translateY(-2px)}
+.pills button.on{box-shadow:0 8px 18px rgba(163,65,127,.35)}
+.thumb .play{animation:ring2 2.2s ease-out infinite}
+@keyframes ring2{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}80%,100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.thumb img{transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.js h2.rv:after{width:0;transition:width .7s .2s ease}
+.js h2.rv.in:after{width:56px}
+.vpair .videobox{transition:transform .3s,box-shadow .3s}
+.vpair .videobox:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(60,60,140,.18)}
+.vstrip.nudge .card{animation:nudge 1.1s ease .3s 1}
+@keyframes nudge{0%,100%{transform:translateX(0)}35%{transform:translateX(-46px)}65%{transform:translateX(0)}}
+.soonc{position:relative;overflow:hidden}
+.soonc:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(120,100,255,.10),transparent);animation:sweep 5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
   .js .rv,.js .easy.rv .ic{opacity:1!important;transform:none!important}
@@ -315,15 +357,6 @@ html.locked body>*:not(.gate){display:none!important}
   </div>
 </div></div>
 
-<!-- ============ DEMO VIDEO ============ -->
-<section style="padding-top:28px;padding-bottom:20px"><div class="wrap">
-  <h2 class="rv" data-t="v_h2">See Riya at work</h2>
-  <div class="vpair rv">
-    <figure><div class="videobox" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div><figcaption data-t="v_demo">Riya demo</figcaption></figure>
-    <figure><div class="videobox" id="setupVideo"><span data-t="v_soon">Demo video coming soon</span></div><figcaption data-t="v_setup">How to set up Riya</figcaption></figure>
-  </div>
-</div></section>
-
 <!-- ============ LANGUAGES + VIDEOS ============ -->
 <section style="padding-top:20px"><div class="wrap">
   <p class="eyebrow" data-t="lg_eyebrow">Your language</p>
@@ -333,6 +366,30 @@ html.locked body>*:not(.gate){display:none!important}
   <div class="langcard"><small data-t="lg_cap">Sample caption</small><div class="cap" id="cap" lang="en"></div></div>
   <div class="strip vstrip rv" id="vstrip"></div>
   <p class="note" data-t="lg_note">Samples only. Riya makes yours in the language you choose.</p>
+</div></section>
+
+<!-- ============ CHANNELS ============ -->
+<section style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow" data-t="ch_eyebrow">Where Riya works</p>
+  <h2 class="rv" data-t="ch_h2">Riya can handle your social media</h2>
+  <div class="chgrid rv">
+    <div class="ch"><div class="bd" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></div><b>Instagram</b><p data-t="ch_ig">Your daily video reaches Instagram, so shoppers see your new arrivals every day.</p></div>
+    <div class="ch"><div class="bd" style="background:#1877f2"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8z"/></svg></div><b>Facebook</b><p data-t="ch_fb">The same video goes to your Facebook page with no extra work.</p></div>
+    <div class="ch"><div class="bd" style="background:#e62117"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#e62117"/></svg></div><b>YouTube</b><p data-t="ch_yt">Videos go out as YouTube Shorts, so more people can find your shop.</p></div>
+    <div class="ch"><div class="bd" style="background:#34a853"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.6-.1-1.2-.2-1.8H12v3.4h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.300 3-7.100z"/><path fill="#fff" fill-opacity=".85" d="M12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.6-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22z"/><path fill="#fff" fill-opacity=".7" d="M6.400 14c-.2-.6-.3-1.300-.3-2s.1-1.400.3-2V7.400H3.100a10 10 0 0 0 0 9.200z"/><path fill="#fff" fill-opacity=".9" d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.400L6.400 10c.8-2.300 3-4.100 5.600-4.100z"/></svg></div><b>Google</b><p data-t="ch_g">Fresh posts on your Google Business profile, and Riya replies to your Google reviews.</p></div>
+    <div class="ch"><div class="bd" style="background:#25d366"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4 20l1.200-4.100A8 8 0 1 1 8.200 19z"/><path fill="#fff" d="M9.200 8.500c.3-.5.7-.4 1-.1l.7 1.300c.1.300 0 .6-.3.900l-.4.400c.6 1.100 1.500 2 2.700 2.600l.5-.5c.3-.3.600-.3.900-.1l1.300.7c.3.200.3.600 0 1-.7 1-1.900 1.200-3 .7-2-.9-3.500-2.400-4.200-4.300-.3-.9 0-1.700.8-2.600z"/></svg></div><b>WhatsApp</b><p data-t="ch_wa">You approve every video here. Riya also answers customers with the matching dress photo.</p></div>
+    <div class="ch"><div class="bd" style="background:#0a66c2"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="6.500" cy="6.500" r="1.800" fill="#fff"/><path fill="#fff" d="M5 9.500h3V19H5zM10 9.500h2.800v1.300c.5-.9 1.600-1.500 3-1.500 2.800 0 3.400 1.800 3.400 4.200V19h-3v-4.900c0-1.100 0-2.400-1.500-2.400s-1.700 1.100-1.700 2.300V19h-3z"/></svg></div><b>LinkedIn</b><p data-t="ch_li">Share your business story with a professional audience.</p></div>
+    <div class="ch"><div class="bd" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg></div><b>SEO</b><p data-t="ch_seo">Search-friendly words in your posts help more people find your shop when they search.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ DEMO VIDEO ============ -->
+<section style="padding-top:28px;padding-bottom:20px"><div class="wrap">
+  <h2 class="rv" data-t="v_h2">Quick Demo and Simple Onboarding Steps</h2>
+  <div class="vpair rv">
+    <figure><div class="videobox" id="demoVideo"><span data-t="v_soon">Demo video coming soon</span></div><figcaption data-t="v_demo">Riya demo</figcaption></figure>
+    <figure><div class="videobox" id="setupVideo"><span data-t="v_soon">Demo video coming soon</span></div><figcaption data-t="v_setup">How to set up Riya</figcaption></figure>
+  </div>
 </div></section>
 
 <!-- ============ HOW IT WORKS ============ -->
@@ -346,19 +403,14 @@ html.locked body>*:not(.gate){display:none!important}
     <li><span class="ic">📣</span><span class="num">4</span><div class="txt"><b data-t="s4">Your video is posted</b><span data-t="s4d">Instagram, Facebook and Google.</span></div></li>
   </ol>
   <p class="easy-note rv" data-t="note">Want a change? Tell Riya in your own words. Say <b>no</b> to stop it. If you do not reply, Riya posts it at 6 PM.</p>
-</div></section>
-
-<!-- ============ CHANNELS ============ -->
-<section style="padding-top:20px"><div class="wrap">
-  <p class="eyebrow" data-t="ch_eyebrow">Where Riya works</p>
-  <h2 class="rv" data-t="ch_h2">Every place your customers are</h2>
-  <div class="chgrid rv">
-    <div class="ch"><div class="bd" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg></div><b>Instagram</b><p data-t="ch_ig">Your daily video reaches Instagram, so shoppers see your new arrivals every day.</p></div>
-    <div class="ch"><div class="bd" style="background:#1877f2"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8z"/></svg></div><b>Facebook</b><p data-t="ch_fb">The same video goes to your Facebook page with no extra work.</p></div>
-    <div class="ch"><div class="bd" style="background:#e62117"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#e62117"/></svg></div><b>YouTube</b><p data-t="ch_yt">Videos go out as YouTube Shorts, so more people can find your shop.</p></div>
-    <div class="ch"><div class="bd" style="background:#34a853"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.6-.1-1.2-.2-1.8H12v3.4h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.300 3-7.100z"/><path fill="#fff" fill-opacity=".85" d="M12 22c2.700 0 5-.9 6.600-2.400l-3.200-2.500c-.9.6-2 1-3.400 1-2.600 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22z"/><path fill="#fff" fill-opacity=".7" d="M6.400 14c-.2-.6-.3-1.300-.3-2s.1-1.400.3-2V7.400H3.100a10 10 0 0 0 0 9.200z"/><path fill="#fff" fill-opacity=".9" d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.400L6.400 10c.8-2.300 3-4.100 5.600-4.100z"/></svg></div><b>Google</b><p data-t="ch_g">Fresh posts on your Google Business profile, and Riya replies to your Google reviews.</p></div>
-    <div class="ch"><div class="bd" style="background:#25d366"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M4 20l1.200-4.100A8 8 0 1 1 8.200 19z"/><path fill="#fff" d="M9.200 8.500c.3-.5.7-.4 1-.1l.7 1.300c.1.300 0 .6-.3.900l-.4.400c.6 1.100 1.500 2 2.700 2.600l.5-.5c.3-.3.600-.3.900-.1l1.300.7c.3.200.3.600 0 1-.7 1-1.900 1.200-3 .7-2-.9-3.500-2.400-4.200-4.300-.3-.9 0-1.700.8-2.600z"/></svg></div><b>WhatsApp</b><p data-t="ch_wa">You approve every video here. Riya also answers customers with the matching dress photo.</p></div>
-    <div class="ch"><div class="bd" style="background:#0a66c2"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="6.500" cy="6.500" r="1.800" fill="#fff"/><path fill="#fff" d="M5 9.500h3V19H5zM10 9.500h2.800v1.300c.5-.9 1.600-1.500 3-1.500 2.800 0 3.400 1.800 3.400 4.200V19h-3v-4.900c0-1.100 0-2.400-1.500-2.400s-1.700 1.100-1.700 2.300V19h-3z"/></svg></div><b>LinkedIn</b><p data-t="ch_li">Share your business story with a professional audience.</p></div>
+  <div class="wachat rv" id="wachat" aria-label="Example WhatsApp chat">
+    <div class="wahead"><img src="assets/riya.jpg" alt="" width="36" height="36"><div><b>Riya</b><small data-t="wa_on">online</small></div></div>
+    <div class="wabody">
+      <div class="m them" style="--i:0"><span data-t="wa1">Good morning! Today's video is ready 🎬</span><img class="wthumb" src="assets/riya-videos/v02.jpg" alt=""></div>
+      <div class="m me" style="--i:1"><span data-t="wa2">ok</span></div>
+      <div class="m them" style="--i:2"><span data-t="wa3">Done ✅ Posted to Instagram, Facebook and Google.</span></div>
+    </div>
+    <p class="wanote" data-t="wa_note">Example chat</p>
   </div>
 </div></section>
 
@@ -442,6 +494,7 @@ html.locked body>*:not(.gate){display:none!important}
 </div></section>
 
 <footer>© Riya</footer>
+<div id="prog" aria-hidden="true"></div>
 <div class="sticky show" id="sticky"><a class="btn primary" href="#signup" data-tab="signup" data-t="signup_btn">Sign up by yourself</a><a class="btn" id="help3" href="#signup" data-tab="help"><span class="full" data-t="help_btn">Need help to onboard</span><span class="short" data-t="help_short">Need help</span></a></div>
 
 <script>
@@ -474,14 +527,16 @@ var T = {
   s2: ["Riya makes a video", "रिया वीडियो बनाती है"], s2d: ["A new video every day.", "हर दिन नया वीडियो।"],
   s3: ["She asks you on WhatsApp", "वह WhatsApp पर आपसे पूछती है"], s3d: ["You reply <em>ok</em>.", "आप <em>ok</em> लिखें।"],
   s4: ["Your video is posted", "आपका वीडियो पोस्ट हो जाता है"], s4d: ["Instagram, Facebook and Google.", "Instagram, Facebook और Google पर।"],
+  wa_on: ["online", "ऑनलाइन"], wa1: ["Good morning! Today's video is ready 🎬", "सुप्रभात! आज का वीडियो तैयार है 🎬"], wa2: ["ok", "ok"], wa3: ["Done ✅ Posted to Instagram, Facebook and Google.", "हो गया ✅ Instagram, Facebook और Google पर पोस्ट हो गया।"], wa_note: ["Example chat", "उदाहरण चैट"],
   note: ["Want a change? Tell Riya in your own words. Say <b>no</b> to stop it. If you do not reply, Riya posts it at 6 PM.", "कुछ बदलवाना है? रिया को अपने शब्दों में बताएं। रोकने के लिए <b>no</b> लिखें। अगर आप जवाब नहीं देते, तो रिया शाम 6 बजे पोस्ट कर देती है।"],
   ch_eyebrow: ["Where Riya works", "रिया कहाँ काम करती है"],
-  ch_h2: ["Every place your customers are", "हर वह जगह जहाँ आपके ग्राहक हैं"],
+  ch_h2: ["Riya can handle your social media", "रिया आपका सोशल मीडिया संभाल सकती है"],
   ch_ig: ["Your daily video reaches Instagram, so shoppers see your new arrivals every day.", "आपका रोज़ का वीडियो Instagram पर पहुँचता है, ताकि खरीदार हर दिन आपके नए कपड़े देखें।"],
   ch_fb: ["The same video goes to your Facebook page with no extra work.", "वही वीडियो बिना अतिरिक्त मेहनत के आपके Facebook पेज पर जाता है।"],
   ch_yt: ["Videos go out as YouTube Shorts, so more people can find your shop.", "वीडियो YouTube Shorts के रूप में जाते हैं, ताकि ज़्यादा लोग आपकी दुकान ढूंढ सकें।"],
   ch_g: ["Fresh posts on your Google Business profile, and Riya replies to your Google reviews.", "आपकी Google Business प्रोफ़ाइल पर नई पोस्ट, और रिया आपके Google रिव्यू का जवाब देती है।"],
   ch_wa: ["You approve every video here. Riya also answers customers with the matching dress photo.", "हर वीडियो आप यहीं मंज़ूर करते हैं। रिया ग्राहकों को मिलती-जुलती ड्रेस की फ़ोटो के साथ जवाब भी देती है।"],
+  ch_seo: ["Search-friendly words in your posts help more people find your shop when they search.", "आपकी पोस्ट में सर्च-फ्रेंडली शब्द होते हैं, ताकि लोग सर्च करने पर आपकी दुकान आसानी से ढूँढ सकें।"],
   ch_li: ["Share your business story with a professional audience.", "पेशेवर लोगों तक अपने बिज़नेस की कहानी पहुँचाएं।"],
   soon: ["Coming soon", "जल्द आ रहा है"],
   lg_eyebrow: ["Your language", "आपकी भाषा"],
@@ -489,7 +544,7 @@ var T = {
   lg_lead: ["Pick a language. Riya writes the caption and makes the video in it.", "भाषा चुनें। Riya उसी भाषा में कैप्शन लिखती है और वीडियो बनाती है।"],
   lg_cap: ["Sample caption", "नमूना कैप्शन"],
   lg_note: ["Samples only. Riya makes yours in the language you choose.", "ये केवल नमूने हैं। Riya आपकी चुनी हुई भाषा में बनाती है।"],
-  v_h2: ["See Riya at work", "रिया को काम करते देखें"],
+  v_h2: ["Quick Demo and Simple Onboarding Steps", "झटपट डेमो और आसान ऑनबोर्डिंग स्टेप्स"],
   v_demo: ["Riya demo", "Riya डेमो"], v_setup: ["How to set up Riya", "Riya कैसे सेट करें"],
   v_soon: ["Demo video coming soon", "डेमो वीडियो जल्द आ रहा है"],
   st_h2: ["What Riya makes for you", "रिया आपके लिए क्या बनाती है"],
@@ -582,7 +637,7 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
 (function () {
   var box = $("pills"), cap = $("cap");
   function show(i) {
-    cap.textContent = LANGS[i][2]; cap.lang = LANGS[i][0];
+    cap.textContent = LANGS[i][2]; cap.lang = LANGS[i][0]; cap.classList.remove("swap"); void cap.offsetWidth; cap.classList.add("swap");
     Array.prototype.forEach.call(box.children, function (b, k) { b.className = k === i ? "on" : ""; b.setAttribute("aria-selected", String(k === i)); });
   }
   LANGS.forEach(function (l, i) {
@@ -648,6 +703,19 @@ document.querySelectorAll(".langbar button").forEach(function (b) {
       setOn(best);
     }, 90);
   }, { passive: true });
+})();
+
+/* ---------- scroll progress bar + swipe hint ---------- */
+(function () {
+  var bar = $("prog"), tick = false;
+  function upd() { var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0) + ")"; tick = false; }
+  addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+  var st = $("vstrip");
+  if (st && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { st.classList.add("nudge"); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(st);
+  }
 })();
 
 /* ---------- scroll reveal + sticky bar ---------- */
