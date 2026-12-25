@@ -321,6 +321,16 @@ html.locked body>*:not(.gate){display:none!important}
 .soongrid{display:grid;gap:14px;margin-top:26px}
 @media(min-width:760px){.soongrid{grid-template-columns:repeat(3,1fr)}}
 .sub{font-size:14px;color:var(--slate);margin:8px 0 0}
+/* 7-Day Free Trial highlights */
+.trial-badge{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;padding:9px 20px;background:linear-gradient(135deg,#fff0f7,#fef9ec);border:1.5px solid #f9a8d4;border-radius:50px;font-size:14px;font-weight:700;color:var(--rose);animation:trial-pulse 2.6s ease-in-out infinite}
+@keyframes trial-pulse{0%,100%{box-shadow:0 0 0 0 rgba(163,65,127,.28)}55%{box-shadow:0 0 0 9px rgba(163,65,127,0)}}
+.trial-banner{background:linear-gradient(135deg,#fdf2f8 0%,#fffbeb 100%);border-top:1px solid #f9c8e0;border-bottom:1px solid #f9c8e0;padding:52px 0}
+.trial-banner-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.trial-banner-eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin:0 0 10px}
+.trial-banner h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.02em;margin:0}
+.trial-banner-sub{margin:8px 0 0;font-size:15px;color:var(--slate)}
+.sticky-free{display:block;font-size:11px;font-weight:500;opacity:.8;letter-spacing:.02em;line-height:1;margin-top:3px}
+@media(max-width:600px){.trial-banner-inner{flex-direction:column;align-items:flex-start}.trial-banner .btn{width:100%;justify-content:center}}
 .glitter {
   display: inline;
   background: linear-gradient(90deg,#c8860a 0%,#ffd700 20%,#fffde0 42%,#ffd700 60%,#c8860a 80%,#ffd700 100%);
@@ -361,6 +371,7 @@ html.locked body>*:not(.gate){display:none!important}
     <p class="eyebrow" id="hi" data-t="welcome">Welcome</p>
     <h1 data-t="h1">Meet <span class="grad">Riya</span>, your AI Digital Marketing Expert for your boutique!</h1>
     <p class="lead" data-t="lead">Riya makes your daily product video, answers your customers and asks you on WhatsApp before anything goes out.</p>
+    <p class="trial-badge" data-t="trial_badge">🎁 7-Day Free Trial &nbsp;·&nbsp; No credit card needed</p>
   </div>
   <div class="pic">
     <div class="photo"><img src="assets/riya.jpg" alt="Riya, boutique marketing agent" width="640" height="800"></div>
@@ -426,6 +437,16 @@ html.locked body>*:not(.gate){display:none!important}
     <p class="wanote" data-t="wa_note">Example chat</p>
   </div>
 </div></section>
+
+<!-- ============ 7-DAY TRIAL BANNER ============ -->
+<div class="trial-banner"><div class="wrap"><div class="trial-banner-inner">
+  <div>
+    <p class="trial-banner-eyebrow" data-t="tb_eyebrow">Limited time offer</p>
+    <h3 data-t="tb_h">Try Riya free for 7 days</h3>
+    <p class="trial-banner-sub" data-t="tb_sub">No credit card needed. Cancel anytime.</p>
+  </div>
+  <a class="btn primary" href="#signup" data-tab="signup" data-t="tb_btn">Start free trial →</a>
+</div></div></div>
 
 <!-- ============ COMING SOON ============ -->
 <section style="padding-top:20px"><div class="wrap">
@@ -508,7 +529,7 @@ html.locked body>*:not(.gate){display:none!important}
 
 <footer>© Riya</footer>
 <div id="prog" aria-hidden="true"></div>
-<div class="sticky show" id="sticky"><a class="btn primary" href="#signup" data-tab="signup" data-t="signup_btn">Sign up by yourself</a><a class="btn" id="help3" href="#signup" data-tab="help"><span class="full" data-t="help_btn">Need help to onboard</span><span class="short" data-t="help_short">Need help</span></a></div>
+<div class="sticky show" id="sticky"><a class="btn primary" href="#signup" data-tab="signup" data-t="signup_btn">Sign up by yourself<span class="sticky-free" data-t="sticky_free">🎁 7 days free</span></a><a class="btn" id="help3" href="#signup" data-tab="help"><span class="full" data-t="help_btn">Need help to onboard</span><span class="short" data-t="help_short">Need help</span></a></div>
 
 <script>
 /* ============ SETTINGS: edit these three lines ============ */
@@ -560,6 +581,12 @@ var T = {
   v_h2: ["Quick Demo and Simple Onboarding Steps", "झटपट डेमो और आसान ऑनबोर्डिंग स्टेप्स"],
   v_demo: ["Riya demo", "Riya डेमो"], v_setup: ["How to set up Riya", "Riya कैसे सेट करें"],
   v_soon: ["Demo video coming soon", "डेमो वीडियो जल्द आ रहा है"],
+  trial_badge: ["🎁 7-Day Free Trial &nbsp;·&nbsp; No credit card needed", "🎁 7 दिन का फ़्री ट्रायल &nbsp;·&nbsp; कोई कार्ड नहीं चाहिए"],
+  tb_eyebrow: ["Limited time offer", "सीमित समय का ऑफर"],
+  tb_h: ["Try Riya free for 7 days", "7 दिन Riya को मुफ़्त आज़माएं"],
+  tb_sub: ["No credit card needed. Cancel anytime.", "कोई कार्ड नहीं चाहिए। कभी भी रद्द करें।"],
+  tb_btn: ["Start free trial →", "फ़्री ट्रायल शुरू करें →"],
+  sticky_free: ["🎁 7 days free", "🎁 7 दिन मुफ़्त"],
   st_h2: ["What Riya makes for you <span class=\"glitter\">Everyday</span>", "रिया आपके लिए बनाती है <span class=\"glitter\">रोज़</span>"],
   cs_eyebrow: ["Coming soon", "जल्द आ रहा है"],
   cs_h2: ["More from Riya is on the way", "रिया की और सुविधाएँ आ रही हैं"],
