@@ -321,6 +321,19 @@ html.locked body>*:not(.gate){display:none!important}
 .soongrid{display:grid;gap:14px;margin-top:26px}
 @media(min-width:760px){.soongrid{grid-template-columns:repeat(3,1fr)}}
 .sub{font-size:14px;color:var(--slate);margin:8px 0 0}
+.glitter {
+  display: inline;
+  background: linear-gradient(90deg,#c8860a 0%,#ffd700 20%,#fffde0 42%,#ffd700 60%,#c8860a 80%,#ffd700 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glitter-shine 1.8s linear infinite;
+}
+@keyframes glitter-shine {
+  0%   { background-position: 0% center; }
+  100% { background-position: 250% center; }
+}
 </style>
 </head>
 <body>
@@ -360,7 +373,7 @@ html.locked body>*:not(.gate){display:none!important}
 <!-- ============ LANGUAGES + VIDEOS ============ -->
 <section style="padding-top:20px"><div class="wrap">
   <p class="eyebrow" data-t="lg_eyebrow">Your language</p>
-  <h2 class="rv" data-t="st_h2">What Riya makes for you</h2>
+  <h2 class="rv" data-t="st_h2">What Riya makes for you <span class="glitter">Everyday</span></h2>
   <p class="lead" style="max-width:640px" data-t="lg_lead">Pick a language. Riya writes the caption and makes the video in it.</p>
   <div class="pills" id="pills" role="tablist"></div>
   <div class="langcard"><small data-t="lg_cap">Sample caption</small><div class="cap" id="cap" lang="en"></div></div>
@@ -547,7 +560,7 @@ var T = {
   v_h2: ["Quick Demo and Simple Onboarding Steps", "झटपट डेमो और आसान ऑनबोर्डिंग स्टेप्स"],
   v_demo: ["Riya demo", "Riya डेमो"], v_setup: ["How to set up Riya", "Riya कैसे सेट करें"],
   v_soon: ["Demo video coming soon", "डेमो वीडियो जल्द आ रहा है"],
-  st_h2: ["What Riya makes for you", "रिया आपके लिए क्या बनाती है"],
+  st_h2: ["What Riya makes for you <span class=\"glitter\">Everyday</span>", "रिया आपके लिए बनाती है <span class=\"glitter\">रोज़</span>"],
   cs_eyebrow: ["Coming soon", "जल्द आ रहा है"],
   cs_h2: ["More from Riya is on the way", "रिया की और सुविधाएँ आ रही हैं"],
   cs1: ["AI voice calls", "AI वॉइस कॉल"], cs1d: ["Riya calls your customers and answers their questions.", "रिया आपके ग्राहकों को कॉल करती है और उनके सवालों के जवाब देती है।"],
